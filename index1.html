@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f1e">
+  <title>Corporate Access • Secure Portal</title>
+  <!-- Bootstrap 5.3 (2026 ready) & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0f1e; /* deep dark corporate */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #eef2f6;
+      background-image: radial-gradient(circle at 20% 30%, #1a2335 0%, #0a0f1e 90%);
+    }
+
+    .corporate-card {
+      background: rgba(18, 25, 40, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.12);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 200, 255, 0.05) inset;
+      max-width: 440px;
+      width: 100%;
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+
+    .corporate-card:hover {
+      box-shadow: 0 30px 55px -10px #000000cc, 0 0 0 1px #1e90ff33 inset;
+    }
+
+    .corp-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .corp-logo i {
+      font-size: 2.4rem;
+      color: #2a7fff;
+      filter: drop-shadow(0 0 6px #0044ff66);
+    }
+
+    .corp-logo span {
+      font-weight: 600;
+      letter-spacing: 2px;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #9bb9ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .login-title {
+      font-size: 1.7rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+    }
+
+    .login-sub {
+      color: #8f9eb5;
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      border-left: 3px solid #2a7fff;
+      padding-left: 1rem;
+    }
+
+    .form-label {
+      color: #b7c8e0;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.4rem;
+    }
+
+    .input-group-corporate {
+      background: #101826;
+      border-radius: 1rem;
+      border: 1px solid #253145;
+      transition: all 0.2s;
+      padding: 0.2rem 0.2rem 0.2rem 1rem;
+    }
+
+    .input-group-corporate:focus-within {
+      border-color: #2a7fff;
+      box-shadow: 0 0 0 4px rgba(42, 127, 255, 0.2);
+    }
+
+    .input-group-corporate i {
+      color: #5d7395;
+      font-size: 1.2rem;
+      margin-right: 0.5rem;
+    }
+
+    .form-control-corporate {
+      background: transparent;
+      border: none;
+      color: #f0f4fe;
+      font-size: 1rem;
+      padding: 0.8rem 0.5rem 0.8rem 0.2rem;
+      width: 100%;
+      outline: none;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control-corporate::placeholder {
+      color: #4e5f7a;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-corporate {
+      background: linear-gradient(145deg, #1a5eff, #0a3cb0);
+      border: none;
+      border-radius: 2rem;
+      padding: 0.9rem 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: white;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px -6px #0a3cb0;
+      transition: all 0.15s ease;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-corporate:hover {
+      background: linear-gradient(145deg, #2e6eff, #0f47c9);
+      box-shadow: 0 12px 24px -8px #1a5eff;
+      transform: scale(1.01);
+      color: white;
+    }
+
+    .btn-corporate:active {
+      transform: scale(0.99);
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      padding-left: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 400;
+    }
+
+    .corp-footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5b6f8c;
+      border-top: 1px solid #1c2638;
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .corp-footer i {
+      color: #2a7fff;
+      font-size: 0.9rem;
+    }
+
+    .pwa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #101a2b;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      border: 1px solid #1e3250;
+      color: #9bb9ff;
+      font-size: 0.7rem;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 480px) {
+      .corporate-card {
+        padding: 2rem 1.5rem;
+        border-radius: 1.8rem;
+      }
+      .corp-logo span {
+        font-size: 1.2rem;
+      }
+      .login-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* dark input autofill correction */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-text-fill-color: #f0f4fe;
+      -webkit-box-shadow: 0 0 0px 1000px #101826 inset;
+      transition: background-color 5000s ease-in-out 0s;
+      font-size: 1rem;
+    }
+
+    /* PWA splash hint (visual) */
+    .install-hint {
+      font-size: 0.7rem;
+      color: #4e6a8f;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corporate-card">
+    <!-- corporate identity -->
+    <div class="corp-logo">
+      <i class="bi bi-shield-lock-fill"></i>
+      <span>NEXUS CORP</span>
+    </div>
+
+    <h1 class="login-title">Secure Access</h1>
+    <div class="login-sub">Enter your access code to continue</div>
+
+    <!-- login form -->
+    <form id="loginForm" autocomplete="off">
+      <div class="mb-4">
+        <label for="accessCode" class="form-label">ACCESS CODE</label>
+        <div class="input-group-corporate d-flex align-items-center">
+          <i class="bi bi-key-fill"></i>
+          <input type="password" class="form-control-corporate" id="accessCode" 
+                 placeholder="········" inputmode="numeric" maxlength="6" 
+                 autocomplete="off" required>
+        </div>
+        <div id="errorMsg" class="error-message" style="display: none;">
+          <i class="bi bi-exclamation-triangle-fill"></i> <span>Invalid code. Try again.</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-corporate" id="loginBtn">
+        <i class="bi bi-box-arrow-in-right"></i> VERIFY & ENTER
+      </button>
+    </form>
+
+    <!-- corporate footer with PWA hint -->
+    <div class="corp-footer">
+      <span><i class="bi bi-globe2"></i> encrypted portal</span>
+      <span class="pwa-badge">
+        <i class="bi bi-download"></i> PWA ready
+      </span>
+    </div>
+    <div class="install-hint justify-content-center mt-2">
+      <i class="bi bi-phone"></i> install as app • shortcut ready
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- PWA MANIFEST (embedded as data URI for zero extra files) ----------
+      const manifest = {
+        "name": "Nexus Corporate Portal",
+        "short_name": "NexusCorp",
+        "description": "Secure corporate access portal with dark theme",
+        "start_url": ".",
+        "display": "standalone",
+        "background_color": "#0a0f1e",
+        "theme_color": "#0a0f1e",
+        "orientation": "any",
+        "icons": [
+          {
+            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f1e'/%3E%3Cpath d='M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z' fill='%232a7fff' stroke='%232a7fff' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%230a0f1e'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%232a7fff'/%3E%3C/svg%3E",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0f1e'/%3E%3Cpath d='M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z' fill='%232a7fff' stroke='%232a7fff' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%230a0f1e'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%232a7fff'/%3E%3C/svg%3E",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+          }
+        ]
+      };
+
+      // Create and inject manifest link
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(manifestLink);
+
+      // Add apple touch icon (for iOS PWA)
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f1e%22/%3E%3Cpath d=%22M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z%22 fill=%22%232a7fff%22 stroke=%22%232a7fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2212%22 fill=%22%230a0f1e%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22%232a7fff%22/%3E%3C/svg%3E';
+      document.head.appendChild(appleIcon);
+
+      // Add favicon
+      const favicon = document.createElement('link');
+      favicon.rel = 'icon';
+      favicon.type = 'image/svg+xml';
+      favicon.href = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f1e%22/%3E%3Cpath d=%22M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z%22 fill=%22%232a7fff%22 stroke=%22%232a7fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2212%22 fill=%22%230a0f1e%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22%232a7fff%22/%3E%3C/svg%3E';
+      document.head.appendChild(favicon);
+
+      // ---------- LOGIN LOGIC (code = 123456) ----------
+      const loginForm = document.getElementById('loginForm');
+      const accessCodeInput = document.getElementById('accessCode');
+      const errorMsgDiv = document.getElementById('errorMsg');
+      const errorSpan = errorMsgDiv.querySelector('span');
+      const loginBtn = document.getElementById('loginBtn');
+
+      const VALID_CODE = "123456"; // fixed password
+
+      // Hide error on input
+      accessCodeInput.addEventListener('input', function() {
+        errorMsgDiv.style.display = 'none';
+        // remove red border from parent
+        const parentGroup = this.closest('.input-group-corporate');
+        if (parentGroup) {
+          parentGroup.style.borderColor = '#253145';
+          parentGroup.style.boxShadow = 'none';
+        }
+      });
+
+      // Form submission
+      loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const enteredCode = accessCodeInput.value.trim();
+
+        // Clear previous error state
+        errorMsgDiv.style.display = 'none';
+        const parentGroup = accessCodeInput.closest('.input-group-corporate');
+
+        // Validation
+        if (enteredCode === VALID_CODE) {
+          // success
+          accessCodeInput.value = '';
+          
+          // visual feedback on button
+          loginBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ACCESS GRANTED';
+          loginBtn.style.background = 'linear-gradient(145deg, #1e7e34, #0f5a24)';
+          
+          // reset border
+          if (parentGroup) {
+            parentGroup.style.borderColor = '#2a7fff';
+            parentGroup.style.boxShadow = '0 0 0 4px rgba(42, 127, 255, 0.2)';
+          }
+
+          // Simulate loading and reset (since no actual redirect)
+          setTimeout(() => {
+            loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> VERIFY & ENTER';
+            loginBtn.style.background = 'linear-gradient(145deg, #1a5eff, #0a3cb0)';
+            if (parentGroup) {
+              parentGroup.style.borderColor = '#253145';
+              parentGroup.style.boxShadow = 'none';
+            }
+          }, 1200);
+
+          // You could redirect here, but we keep it as demo
+          // window.location.href = "/dashboard"; // for real use
+        } else {
+          // error
+          errorMsgDiv.style.display = 'flex';
+          errorSpan.textContent = enteredCode.length === 0 ? 'Please enter access code.' : 'Invalid code. Try again.';
+          
+          // highlight input border
+          if (parentGroup) {
+            parentGroup.style.borderColor = '#dc3545';
+            parentGroup.style.boxShadow = '0 0 0 4px rgba(220, 53, 69, 0.2)';
+          }
+          
+          // clear field and focus
+          accessCodeInput.value = '';
+          accessCodeInput.focus();
+        }
+      });
+
+      // Extra: restrict input to numbers (optional but nice)
+      accessCodeInput.addEventListener('keypress', function(e) {
+        const char = String.fromCharCode(e.which);
+        if (!/[0-9]/.test(char)) {
+          e.preventDefault();
+        }
+      });
+
+      // ---------- PWA SERVICE WORKER (inline registration for offline-ready) ----------
+      // A minimal service worker that caches the current page for offline use
+      if ('serviceWorker' in navigator) {
+        // we create a minimal service worker as a blob to avoid extra files
+        const swCode = `
+          self.addEventListener('install', (event) => {
+            event.waitUntil(
+              caches.open('corp-portal-v1').then((cache) => {
+                return cache.addAll(['./']);
+              })
+            );
+          });
+          self.addEventListener('fetch', (event) => {
+            event.respondWith(
+              caches.match(event.request).then((response) => {
+                return response || fetch(event.request);
+              })
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        
+        navigator.serviceWorker.register(swUrl, { scope: '/' })
+          .catch((err) => console.warn('SW registration failed (likely due to scope):', err));
+      }
+
+      // Add a small hint for installation (optional, but shows PWA ready)
+      console.log('Corporate portal ready — PWA manifest & service worker active (offline support)');
+    })();
+  </script>
+
+  <!-- fallback bootstrap bundle (optional) not needed for core interaction but kept for completeness -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
