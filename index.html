@@ -337,7 +337,7 @@
     }
 
     .menu-item.active .menu-body {
-      max-height: 220px;
+      max-height: 240px;
       padding: 0.8rem 1.3rem 1.2rem 1.3rem;
       border-top: 1px solid #1c2a44;
     }
@@ -348,16 +348,19 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 0.6rem;
+      margin-top: 0.7rem;
       color: #2a7fff;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
       letter-spacing: 0.3px;
       cursor: pointer;
       transition: color 0.15s;
+      text-decoration: none;
     }
 
-    .menu-body .sub-action:hover { color: #6a9eff; }
+    .menu-body .sub-action:hover { color: #6a9eff; text-decoration: underline; }
+
+    .menu-body .sub-action i { font-size: 1rem; }
 
     /* ========== SHARED FOOTER ========== */
     .corp-footer {
@@ -490,6 +493,8 @@
         <div class="greeting-sub">Brand Manager access — your corporate dashboard is ready.</div>
 
         <ul class="menu-list" id="menuList">
+
+          <!-- 1. AUDIT TOOL -->
           <li class="menu-item" data-menu="audit">
             <div class="menu-header">
               <div class="menu-header-left">
@@ -500,10 +505,13 @@
             </div>
             <div class="menu-body">
               <p>Comprehensive audit management: track compliance, generate reports, and review brand guidelines.</p>
-              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Open Audit Dashboard</span>
+              <a class="sub-action" href="https://ghostkmr.github.io/anthonyfiles/audittool.html" target="_blank" rel="noopener">
+                <i class="bi bi-box-arrow-up-right"></i> Open Audit Tool
+              </a>
             </div>
           </li>
 
+          <!-- 2. FINANCE AUDIT 1 -->
           <li class="menu-item" data-menu="finance1">
             <div class="menu-header">
               <div class="menu-header-left">
@@ -514,10 +522,13 @@
             </div>
             <div class="menu-body">
               <p>Primary financial audit — revenue reconciliation, expense tracking, and budget variance analysis.</p>
-              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Launch Finance Audit 1</span>
+              <a class="sub-action" href="https://ghostkmr.github.io/anthonyfiles/financialdetails1.html" target="_blank" rel="noopener">
+                <i class="bi bi-box-arrow-up-right"></i> Open Finance Audit 1
+              </a>
             </div>
           </li>
 
+          <!-- 3. FINANCE AUDIT 2 -->
           <li class="menu-item" data-menu="finance2">
             <div class="menu-header">
               <div class="menu-header-left">
@@ -528,10 +539,13 @@
             </div>
             <div class="menu-body">
               <p>Secondary financial audit — forecasting models, capital expenditure review, and risk assessment.</p>
-              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Launch Finance Audit 2</span>
+              <a class="sub-action" href="https://ghostkmr.github.io/anthonyfiles/financeallstore.html" target="_blank" rel="noopener">
+                <i class="bi bi-box-arrow-up-right"></i> Open Finance Audit 2
+              </a>
             </div>
           </li>
 
+          <!-- 4. EXPIRATION TRACKER -->
           <li class="menu-item" data-menu="expiration">
             <div class="menu-header">
               <div class="menu-header-left">
@@ -542,9 +556,12 @@
             </div>
             <div class="menu-body">
               <p>Monitor contract, license, and certification expiration dates with automated alerts and renewal workflows.</p>
-              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Open Expiration Tracker</span>
+              <a class="sub-action" href="https://ghostkmr.github.io/anthonyfiles/tracker.html" target="_blank" rel="noopener">
+                <i class="bi bi-box-arrow-up-right"></i> Open Expiration Tracker
+              </a>
             </div>
           </li>
+
         </ul>
       </div>
     </main>
@@ -638,7 +655,6 @@
             parentGroup.style.boxShadow = '0 0 0 4px rgba(42, 127, 255, 0.2)';
           }
 
-          // Switch to landing view after brief feedback
           setTimeout(() => {
             loginView.style.display = 'none';
             landingView.style.display = 'flex';
@@ -676,11 +692,10 @@
         });
       });
 
-      document.querySelectorAll('.sub-action').forEach(action => {
-        action.addEventListener('click', function(e) {
+      // Prevent sub-action link clicks from toggling the menu
+      document.querySelectorAll('.sub-action').forEach(link => {
+        link.addEventListener('click', function(e) {
           e.stopPropagation();
-          const menuName = this.closest('.menu-item').querySelector('.menu-header-left span').textContent;
-          alert(`🚀 Opening: ${menuName} (demo)`);
         });
       });
 
@@ -704,7 +719,7 @@
           .catch((err) => console.warn('SW registration failed (likely scope):', err));
       }
 
-      console.log('Nexus Corp — combined login + landing (Anthony, Brand Manager)');
+      console.log('Nexus Corp — login + landing with live menu links');
     })();
   </script>
 
