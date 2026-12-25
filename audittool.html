@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d3b2e">
+<title>WithStand · Walk-Through & Line Check</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0d3b2e;--g2:#14594a;--gold:#c9a24b;--mint:#e6f2ed;--bg:#f3f7f5;--card:#fff;--tx:#172622;--mu:#5b6e67;--bd:#d9e5e0;--red:#b3312f;--amb:#a46a00;--ok:#1b7a4f;--inp:#fff;--am:#0b6e4f;--pm:#7a4b00}
+[data-theme=dark]{--g:#2b7a66;--g2:#1d5c4c;--mint:#1a2f2a;--bg:#101a18;--card:#1a2825;--tx:#e3f0eb;--mu:#9db5ad;--bd:#2f4440;--red:#e06a68;--amb:#e0b050;--ok:#4cc38a;--inp:#1e2f2b;--am:#4cc38a;--pm:#e0b050}
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font-size:clamp(14px,.35vw + 13px,16px);overflow-x:hidden;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button{cursor:pointer;font-weight:600;font-size:.85rem}
+input,select,textarea{width:100%;background:var(--inp);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:.9rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+label{display:block;font-weight:700;font-size:.78rem;margin:10px 0 4px}
+img,svg,video{max-width:100%}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:9px 16px}
+.btn:hover{filter:brightness(1.15)}
+.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn.m{background:var(--mint);color:var(--g);border:1.5px solid var(--bd)}
+.btn.d{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.s{padding:5px 10px;font-size:.78rem}
+.btn:disabled{opacity:.45}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding-left:clamp(12px,3vw,24px);padding-right:clamp(12px,3vw,24px)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:clamp(14px,2.2vw,22px);box-shadow:0 2px 12px rgba(0,0,0,.04);min-width:0}
+.card h5{margin:0 0 12px;font-size:1rem;font-weight:800}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}.a1{grid-template-columns:5fr 7fr}.a2{grid-template-columns:7fr 5fr}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid>*{min-width:0}
+@media(max-width:900px){.g2,.g3,.a1,.a2{grid-template-columns:1fr}.g6{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1500px){.wrap{max-width:1440px}}
+@media(min-width:2000px){.wrap{max-width:1760px}body{font-size:17px}}
+@media(max-width:1180px){.g6{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+/* login */
+#login{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 20% 15%,#1d6b57,#0d3b2e 55%,#071f18);display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));min-height:100dvh;overflow-y:auto}
+.lbox{background:#fff;color:#172622;border-radius:22px;padding:36px 32px;width:100%;max-width:400px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);margin:auto}
+.logo{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#fff,#e6f2ed);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.logo b{color:#0d3b2e}.logo i{color:#b8860b;font-style:normal}
+#pw{text-align:center;font-size:1.3rem;letter-spacing:6px;color:#172622;background:#fff}
+/* header */
+header{background:var(--g);color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.15);position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h1{margin:0;font-size:1.1rem;font-weight:800;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}.brand h1 span{color:#f0d58c}
+.brand small{opacity:.75;font-size:.7rem}
+.clock{background:rgba(255,255,255,.12);border-radius:50px;padding:6px 14px;font-weight:700;font-size:.9rem}
+.ib{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:50%;width:36px;height:36px}
+/* welcome */
+.welcome{background:linear-gradient(120deg,var(--g) 0%,var(--g2) 60%,#1f7a64 100%);color:#fff;border-radius:20px;padding:clamp(16px,3vw,28px);margin:20px 0;position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.welcome:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:rgba(240,213,140,.13)}
+.welcome h2{margin:0 0 4px;font-size:clamp(1.15rem,2.2vw + .6rem,1.7rem);font-weight:800}.welcome h2 span{color:#f0d58c}
+.welcome p{margin:0;opacity:.85;font-size:.88rem}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:6px 14px;font-size:.78rem;font-weight:600;z-index:1}
+/* kpi */
+.kpi{text-align:center;padding:16px 10px}
+.kpi i{font-size:1.3rem;color:var(--gold)}
+.kpi h3{margin:4px 0 0;font-size:clamp(1.35rem,2vw + .7rem,1.9rem);font-weight:800;color:var(--g)}.kpi small{color:var(--mu);font-weight:600;font-size:.75rem}
+.b{display:inline-block;padding:3px 12px;border-radius:50px;font-weight:700;font-size:.72rem}
+.good{background:#d6efdf;color:#0f5132}.warn{background:#fff0c9;color:#664d03}.bad{background:#f8d7da;color:#842029}.pend{background:#e2e3e5;color:#41464b}
+[data-theme=dark] .good{background:#16402e;color:#9be3bd}[data-theme=dark] .warn{background:#4a3a10;color:#f0d58c}[data-theme=dark] .bad{background:#4b2020;color:#ffb3b1}[data-theme=dark] .pend{background:#2c3836;color:#b9c7c2}
+.bar{height:9px;background:var(--mint);border-radius:50px;overflow:hidden}.bar>div{height:100%;border-radius:50px;background:var(--g)}
+.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.84rem}.row .l{width:130px;font-weight:600;flex-shrink:0}.row .bar{flex:1}.row .v{width:44px;text-align:right;font-weight:700}
+/* stations & checklist */
+.stabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.stab{background:var(--mint);color:var(--g);border:1.5px solid var(--bd);border-radius:12px;padding:8px 12px;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;min-height:46px}
+.stab small{opacity:.7;font-size:.68rem}.stab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.ci{border-bottom:1px solid var(--bd);padding:14px 0;content-visibility:auto;contain-intrinsic-size:auto 120px}.ci:last-child{border:0}
+.ci .t{font-weight:600;font-size:.9rem}.ci .v{color:var(--mu);font-size:.78rem;margin-top:2px}
+.fq{background:var(--mint);color:var(--g);border-radius:6px;padding:2px 8px;font-size:.68rem;font-weight:700;margin-left:6px;white-space:nowrap}
+.ch{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap;align-items:center}
+.cb{background:var(--mint);color:var(--g);border:1.5px solid var(--bd);border-radius:8px;padding:5px 16px;min-width:62px}
+.cb.P{background:var(--ok);color:#fff;border-color:var(--ok)}.cb.F{background:var(--red);color:#fff;border-color:var(--red)}.cb.N{background:var(--amb);color:#fff;border-color:var(--amb)}
+.ph{max-height:110px;border-radius:10px;border:2px solid var(--bd);margin-top:6px}
+.tb{display:inline-flex;gap:6px;align-items:center;background:var(--mint);color:var(--g);border:1.5px solid var(--bd);border-radius:50px;padding:5px 14px;font-weight:700;font-size:.82rem}
+.ar{background:var(--mint);border:1.5px dashed var(--bd);border-radius:12px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr 2fr auto;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{text-align:left;color:var(--mu);font-size:.72rem;text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--bd);padding:8px 6px}
+td{border-bottom:1px solid var(--bd);padding:9px 6px;vertical-align:middle}
+div.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mu{color:var(--mu)}.hide{display:none}
+.ac{border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.ac .r4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:700px){.ac .r4{grid-template-columns:1fr 1fr}.ar{grid-template-columns:1fr}.welcome h2{font-size:1.2rem}}
+/* camera */
+#cam{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:14px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));height:100dvh}
+#vid{max-width:100%;max-height:calc(100dvh - 190px);width:auto;object-fit:contain;border-radius:14px;background:#000}
+.shut{width:66px;height:66px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.4)}
+footer{text-align:center;color:var(--mu);font-size:.72rem;padding:24px 0 40px}
+.dev{font-size:.68rem;color:var(--mu);text-decoration:none;opacity:.8}.dev:hover{opacity:1;text-decoration:underline;color:var(--g)}
+.devp{display:none;text-align:left;margin-bottom:8px}.devp .dev{font-size:.78rem;color:#555;opacity:1}
+@media print{.devp{display:block!important}}
+#report{display:none}body.rep #shell,body.rep #side,body.rep #ov{display:none}body.rep #report{display:block}
+@media print{header,.np,footer,#side,#ov{display:none!important}#shell{margin-left:0!important}body{background:#fff;color:#000;padding:0!important;overflow:visible!important;font-size:12px}.card{box-shadow:none;border:1px solid #bbb}.welcome{display:none}body.rep #report{display:block}table.rt thead{position:static;width:auto;height:auto;clip:auto}table.rt,table.rt tbody,table.rt tr,table.rt td{display:revert!important}table.rt td:before{display:none!important}#report table:not(.rt){display:table!important}}
+/* sidebar */
+#side{position:fixed;top:0;left:0;bottom:0;width:240px;background:var(--g);color:#fff;z-index:60;display:flex;flex-direction:column;transition:width .2s ease,transform .2s ease;overflow:hidden;box-shadow:4px 0 20px rgba(0,0,0,.12)}
+#side .sh{display:flex;align-items:center;gap:10px;padding:12px 14px;height:68px;flex-shrink:0;white-space:nowrap}
+#side nav{display:flex;flex-direction:column;gap:2px;padding:6px 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#side a{display:flex;align-items:center;gap:14px;padding:12px 22px;color:rgba(255,255,255,.75);cursor:pointer;white-space:nowrap;font-weight:600;font-size:.88rem;border-left:3px solid transparent;transition:background .15s;min-height:48px}
+#side a i{font-size:1.15rem;width:22px;text-align:center;color:#f0d58c;flex-shrink:0;transition:transform .2s}
+#side a:hover{background:rgba(255,255,255,.08);color:#fff}
+#side nav a.on{background:rgba(255,255,255,.15);color:#fff;border-left-color:#f0d58c}
+#side .cl{margin-top:auto;border-top:1px solid rgba(255,255,255,.12)}
+#side .t,#side .bt{transition:opacity .15s}
+#shell{margin-left:240px;transition:margin-left .2s ease}
+body.sc #side{width:68px}body.sc #shell{margin-left:68px}
+body.sc #side .t,body.sc #side .bt{opacity:0;pointer-events:none}
+body.sc #side .cl i{transform:rotate(180deg)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55}
+@media(max-width:900px){
+  #side{transform:translateX(-100%);width:min(280px,86vw)!important;height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  body.so #side{transform:none;visibility:visible;box-shadow:8px 0 30px rgba(0,0,0,.35);transition:transform .22s ease}
+  body.so #ov{display:block}body.so{overflow:hidden}
+  #shell,body.sc #shell{margin-left:0}body.sc #side .t,body.sc #side .bt{opacity:1;pointer-events:auto}#side .cl{display:none}
+  #side a{padding:14px 22px}.a1>*,.a2>*{min-width:0}
+}
+/* foldable cards */
+.card>h5{cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+.card>h5:after{content:"\F282";font-family:bootstrap-icons;margin-left:auto;font-size:.8rem;color:var(--mu);transition:transform .2s}
+.card.closed>h5:after{transform:rotate(-90deg)}
+.card.closed>*:not(h5){display:none}.card.closed>h5{margin-bottom:0}
+/* phones */
+@media(max-width:640px){
+  .g6{grid-template-columns:repeat(2,1fr);gap:10px}.grid{gap:12px}.kpi{padding:12px 6px}
+  .r2{grid-template-columns:1fr 1fr;gap:8px}.hrow{gap:8px;padding:8px 0}
+  .brand small{display:none}.brand h1{font-size:1rem;max-width:46vw}
+  .clock{padding:5px 10px;font-size:.78rem}.clock i{display:none}.ib{width:40px;height:40px}
+  .welcome{margin:12px 0;border-radius:16px}.welcome:after{width:180px;height:180px;right:-70px;top:-70px}
+  .chip{font-size:.72rem;padding:5px 10px}.card{border-radius:14px}
+  #p_dashboard>div:nth-of-type(2){flex-direction:column;align-items:stretch!important}
+  #p_dashboard>div:nth-of-type(2)>div{flex-wrap:wrap}
+  #dOutlet{flex:1 1 100%;min-width:0!important;width:100%!important}
+  .row{flex-wrap:wrap;gap:6px 10px}.row .l{width:100%}.row .v{width:auto;min-width:44px}
+  .ci{padding:12px 0}.ch{gap:8px}.cb{flex:1 1 0;min-width:0;padding:10px 8px}
+  .ch .btn.s{flex:0 0 auto}.ph{max-height:140px;max-width:100%;height:auto}
+  .stabs{margin-left:-4px;margin-right:-4px;padding:0 4px 10px}
+  .ar,.ac .r4{grid-template-columns:1fr}
+  #donut svg{width:130px}
+  #stdList table,#stdList tbody,#stdList tr,#stdList td{display:block;width:100%!important}
+  #stdList tr{border-bottom:1px solid var(--bd);padding:8px 0}#stdList td{border:0;padding:2px 0}
+  table.rt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{border:1px solid var(--bd);border-radius:12px;padding:6px 12px;margin-bottom:10px;background:var(--card)}
+  table.rt td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;text-align:right;border:0;border-bottom:1px dashed var(--bd);padding:7px 0}
+  table.rt td:last-child{border-bottom:0}
+  table.rt td[data-l]:before{content:attr(data-l);flex:0 0 38%;text-align:left;color:var(--mu);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding-top:2px}
+  table.rt td:empty{display:none}table.rt td>.btn{margin-left:auto}
+  #report table:not(.rt){display:block;overflow-x:auto;white-space:normal}#report .card{padding:12px}
+  footer{padding:18px 0 calc(28px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){.g6{grid-template-columns:1fr 1fr}.r2{grid-template-columns:1fr}.lbox{padding:28px 20px}.brand h1{max-width:38vw}}
+@media(max-height:480px) and (orientation:landscape){header{position:static}#vid{max-height:calc(100dvh - 110px)}#cam{gap:8px}.shut{width:54px;height:54px}.lbox{padding:18px 24px}.welcome{padding:12px 16px;margin:10px 0}}
+@media(pointer:coarse){.btn{min-height:42px}.btn.s{min-height:38px}.cb{min-height:42px}.stab{min-height:46px}input[type=checkbox]{width:20px!important;height:20px}}
+@media(hover:none){.btn:hover{filter:none}#side a:hover{background:transparent}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* AM/PM pills + ingredient table */
+.amgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.amgrid .cb{width:100%;min-width:0}
+.cb.amP{background:var(--ok);color:#fff;border-color:var(--ok)}.cb.amF{background:var(--red);color:#fff;border-color:var(--red)}
+.cb.pmP{background:var(--ok);color:#fff;border-color:var(--ok)}.cb.pmF{background:var(--red);color:#fff;border-color:var(--red)}
+.ing{display:grid;grid-template-columns:1.4fr 1.4fr auto auto 90px 1fr;gap:8px;align-items:center;border-bottom:1px solid var(--bd);padding:8px 0;font-size:.82rem}
+.ing .nm{font-weight:600}.ing .std{color:var(--mu);font-size:.74rem}
+.ing .cell{display:flex;gap:4px;justify-content:center}
+.ing .cell button{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--bd);background:var(--mint);color:var(--g);padding:0;font-weight:800;font-size:.78rem}
+.ing .cell button.P{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ing .cell button.F{background:var(--red);color:#fff;border-color:var(--red)}
+.ing .temp input{width:78px;padding:6px 8px;text-align:center}
+.ing .rm input{padding:6px 8px}
+.inghead{display:grid;grid-template-columns:1.4fr 1.4fr auto auto 90px 1fr;gap:8px;color:var(--mu);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.3px;padding-bottom:6px;border-bottom:2px solid var(--bd)}
+@media(max-width:760px){
+  .ing,.inghead{grid-template-columns:1fr 1fr;row-gap:6px;padding:10px 0}
+  .ing .std{grid-column:1/-1}.ing .nm{grid-column:1/-1;font-size:.9rem}
+  .ing .cell{justify-content:flex-start}.ing .temp input{width:100%}.ing .rm{grid-column:1/-1}.ing .rm input{width:100%}
+  .inghead{display:none}
+}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.74rem;color:var(--mu);margin:8px 0 14px}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div id="login">
+  <div class="lbox">
+    <div class="logo"><b>W</b><i>S</i></div>
+    <h2 style="margin:14px 0 2px;font-weight:800;color:#0d3b2e">WITH<span style="color:#b8860b">STAND</span></h2>
+    <p style="margin:0 0 22px;color:#5b6e67;font-size:.85rem">Daily Walk-Through &amp; Line Check<br>Japanese Concept Cloud Kitchen</p>
+    <input id="pw" type="password" placeholder="••••••" maxlength="12" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')login()">
+    <div id="lerr" style="color:#b3312f;min-height:22px;font-size:.82rem;margin:8px 0"></div>
+    <button class="btn" style="width:100%;padding:12px" onclick="login()"><i class="bi bi-unlock-fill"></i> Sign in</button>
+    <p style="margin:18px 0 0;color:#8a9a94;font-size:.72rem">Authorised brand &amp; QA personnel only</p>
+  </div>
+</div>
+
+<div id="app" class="hide">
+<aside id="side">
+  <div class="sh"><div class="logo" style="width:40px;height:40px;font-size:.95rem;flex-shrink:0"><b>W</b><i>S</i></div><div class="bt"><div style="font-weight:800;letter-spacing:.5px">WITH<span style="color:#f0d58c">STAND</span></div><small style="opacity:.7;font-size:.65rem">Walk-Through Audit</small></div></div>
+  <nav id="nav">
+    <a data-t="dashboard" onclick="tab('dashboard')"><i class="bi bi-speedometer2"></i><span class="t">Dashboard</span></a>
+    <a data-t="walk" onclick="tab('walk')"><i class="bi bi-clipboard-check"></i><span class="t">Daily Walk-Through</span></a>
+    <a data-t="line" onclick="tab('line')"><i class="bi bi-list-check"></i><span class="t">Line Check Sheet</span></a>
+    <a data-t="temps" onclick="tab('temps')"><i class="bi bi-thermometer-half"></i><span class="t">Temperature Log</span></a>
+    <a data-t="hand" onclick="tab('hand')"><i class="bi bi-arrow-left-right"></i><span class="t">Shift Handover</span></a>
+    <a data-t="actions" onclick="tab('actions')"><i class="bi bi-tools"></i><span class="t">Corrective Actions</span></a>
+    <a data-t="records" onclick="tab('records')"><i class="bi bi-archive"></i><span class="t">Records</span></a>
+    <a data-t="standards" onclick="tab('standards')"><i class="bi bi-book"></i><span class="t">Standards</span></a>
+    <a data-t="settings" onclick="tab('settings')"><i class="bi bi-gear"></i><span class="t">Settings</span></a>
+  </nav>
+  <a class="cl" onclick="toggleSide()" title="Collapse / expand"><i class="bi bi-chevron-double-left"></i><span class="t">Collapse menu</span></a>
+</aside>
+<div id="ov" onclick="toggleSide()"></div>
+<div id="shell">
+<header>
+  <div class="wrap">
+    <div class="hrow">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="ib" onclick="toggleSide()" title="Menu"><i class="bi bi-list"></i></button>
+        <div class="brand"><div><h1 id="pgT">Dashboard</h1><small>Japanese Concept Cloud Kitchen · Daily Walk-Through &amp; Line Checks</small></div></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="clock"><i class="bi bi-clock"></i> <span id="clk">--:--:--</span></div>
+        <button class="ib" onclick="theme()" title="Theme"><i class="bi bi-moon-stars" id="thI"></i></button>
+        <button class="ib" onclick="logout()" title="Sign out"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="appMain" class="wrap">
+  <div class="welcome">
+    <div style="z-index:1">
+      <p id="greet">Good day</p>
+      <h2>Welcome back, <span>Brand Manager Anthony!</span></h2>
+      <p>Here is your daily walk-through &amp; line check overview across all kitchens.</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;z-index:1">
+      <span class="chip"><i class="bi bi-calendar3"></i> <span id="wDate"></span></span>
+      <span class="chip"><i class="bi bi-shield-check"></i> <span id="wCnt">0 audits</span></span>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="p_dashboard">
+    <div class="devp"><a class="dev" href="https://ghostkmr.github.io/2026/aboutdeveloper.html" target="_blank" rel="noopener">dev ghost.kmr</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <h3 style="margin:0;font-weight:800">Executive Dashboard</h3>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="dOutlet" onchange="dash()" style="width:auto;min-width:180px"></select>
+        <button class="btn m s np" onclick="foldAll()"><i class="bi bi-arrows-collapse"></i> Collapse / expand all</button>
+        <button class="btn o s np" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+      </div>
+    </div>
+    <div id="dEmpty" class="card hide" style="text-align:center;padding:40px">
+      <i class="bi bi-bar-chart-line" style="font-size:2.6rem;color:var(--gold)"></i>
+      <h4>No audits yet</h4><p class="mu">Complete your first walk-through, or load sample data to preview the dashboard.</p>
+      <button class="btn" onclick="demo()"><i class="bi bi-magic"></i> Load sample data</button>
+    </div>
+    <div id="dBody">
+      <div class="grid g6" id="kpis"></div>
+      <div class="grid a2" style="margin-top:16px">
+        <div class="card"><h5><i class="bi bi-graph-up-arrow"></i> Compliance Trend</h5><div id="trend"></div></div>
+        <div class="card"><h5><i class="bi bi-pie-chart"></i> Check Results</h5><div id="donut"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h5><i class="bi bi-grid-3x2-gap"></i> Station Compliance</h5><div id="stBars"></div></div>
+        <div class="card"><h5><i class="bi bi-trophy"></i> Outlet Ranking</h5><div id="outRank"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h5><i class="bi bi-exclamation-octagon"></i> Top Failing Checkpoints</h5><div id="topFail"></div></div>
+        <div class="card"><h5><i class="bi bi-clock-history"></i> Recent Audits</h5><div id="recent"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY WALK-THROUGH -->
+  <section id="p_walk" class="hide">
+    <div class="grid a1">
+      <div>
+        <div class="card">
+          <h5><i class="bi bi-shop"></i> Walk-Through Details</h5>
+          <label>Outlet *</label><input id="fOutlet" placeholder="e.g. Doha – West Bay">
+          <div class="r2"><div><label>Checker / Supervisor *</label><input id="fChecker"></div><div><label>Station Staff</label><input id="fStaff"></div></div>
+          <div class="r2"><div><label>Date</label><input type="date" id="fDate"></div>
+          <div><label>Shift</label><select id="fShift"><option>Opening</option><option>Mid shift</option><option>Closing</option><option>Unannounced</option></select></div></div>
+          <label>Service Period</label><select id="fPeriod"><option>Lunch</option><option>Dinner</option><option>Late night</option><option>All day</option></select>
+          <div class="card" style="background:var(--mint);margin-top:14px;padding:12px">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tb"><i class="bi bi-play-circle"></i> <span id="tS">--:--</span></span><span class="tb"><i class="bi bi-stop-circle"></i> <span id="tE">--:--</span></span></div>
+              <div style="display:flex;gap:6px"><button class="btn s" id="bS" onclick="startV()">Start</button><button class="btn o s" id="bF" onclick="finishV()" disabled>Finish</button></div>
+            </div>
+          </div>
+          <label>General Observations</label><textarea id="fSum" rows="3"></textarea>
+          <label>General Photo Evidence</label>
+          <div style="display:flex;gap:6px"><button class="btn m s" onclick="openCam('ov')"><i class="bi bi-camera"></i> Camera</button><button class="btn m s" onclick="$('ovLib').click()"><i class="bi bi-image"></i> Library</button></div>
+          <input type="file" id="ovLib" accept="image/*" hidden onchange="fileToPhoto('ov',this.files[0])"><div id="ovPrev"></div>
+          <label>Additional Information</label><div id="extra"></div>
+          <button class="btn m s" style="width:100%;margin-top:8px" onclick="addExtra()"><i class="bi bi-plus-circle"></i> Add row</button>
+          <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" style="flex:1" onclick="saveWalk()"><i class="bi bi-save"></i> Save Walk-Through</button><button class="btn o" style="flex:1" onclick="resetWalk(true)">Clear</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><h5 style="margin:0">Live Score</h5><span class="b pend" id="sLbl">Not started</span></div>
+          <div style="font-size:2.6rem;font-weight:800;color:var(--g)" id="sVal">0%</div>
+          <div class="bar" style="height:10px"><div id="sBar" style="width:0"></div></div>
+          <p class="mu" style="font-size:.8rem;margin:8px 0 0" id="sInfo">Pass = 1 point · Fail = 0 · N/A excluded</p>
+        </div>
+        <div class="card">
+          <div class="stabs" id="stTabs"></div>
+          <div id="stHead" class="mu" style="font-size:.8rem;margin-bottom:4px"></div>
+          <div class="legend"><span><b style="background:var(--am)"></b>AM pass</span><span><b style="background:var(--pm)"></b>PM pass</span><span><b style="background:var(--red)"></b>Fail</span></div>
+          <div id="list"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px;gap:8px"><button class="btn o s" onclick="markAll('Pass')">Mark all remaining Pass</button><button class="btn s" onclick="nextSt()">Next station <i class="bi bi-arrow-right"></i></button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINE CHECK SHEET -->
+  <section id="p_line" class="hide">
+    <div class="grid a1">
+      <div class="card">
+        <h5><i class="bi bi-clipboard-data"></i> Line Check Details</h5>
+        <label>Outlet *</label><input id="lOutlet" placeholder="e.g. Doha – West Bay">
+        <div class="r2"><div><label>Checker *</label><input id="lChecker"></div><div><label>Date</label><input type="date" id="lDate"></div></div>
+        <div class="r2"><div><label>Shift</label><select id="lShift"><option>Opening</option><option>Mid shift</option><option>Closing</option><option>Unannounced</option></select></div>
+        <div><label>Service Period</label><select id="lPeriod"><option>Lunch</option><option>Dinner</option><option>Late night</option><option>All day</option></select></div></div>
+        <label>General Remarks</label><textarea id="lSum" rows="2"></textarea>
+        <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" style="flex:1" onclick="saveLine()"><i class="bi bi-save"></i> Save Line Check</button><button class="btn o" style="flex:1" onclick="resetLine(true)">Clear</button></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h5 style="margin:0">Live Line Score</h5><span class="b pend" id="lLbl">Not started</span></div>
+        <div style="font-size:2.2rem;font-weight:800;color:var(--g)" id="lVal">0%</div>
+        <div class="bar" style="height:10px"><div id="lBar" style="width:0"></div></div>
+        <p class="mu" style="font-size:.78rem;margin:6px 0 0" id="lInfo">AM + PM checks combined · Pass / Fail per pass</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="stabs" id="ingTabs"></div>
+      <div id="ingList"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:12px;gap:8px"><button class="btn o s" onclick="markAllIng('Pass')">Mark all AM/PM Pass</button><button class="btn s" onclick="nextIng()">Next station <i class="bi bi-arrow-right"></i></button></div>
+    </div>
+  </section>
+
+  <!-- TEMPS -->
+  <section id="p_temps" class="hide">
+    <div class="grid a1">
+      <div class="card"><h5><i class="bi bi-thermometer-half"></i> Record Temperature</h5>
+        <div class="r2"><div><label>Date</label><input type="date" id="tDate"></div><div><label>Time</label><input type="time" id="tTime"></div></div>
+        <label>Outlet</label><input id="tOutlet">
+        <label>Station</label><select id="tStation"></select>
+        <label>Food / Equipment</label><input id="tFood" placeholder="e.g. Tonkotsu broth">
+        <div class="r2"><div><label>Reading (°C)</label><input type="number" step="0.1" id="tRead"></div>
+        <div><label>Limit</label><select id="tLim"><option>Cold ≤5°C</option><option>Hot holding ≥60°C</option><option>Cooking / reheating ≥75°C</option></select></div></div>
+        <label>Corrective Action</label><input id="tAct"><label>Checked By</label><input id="tBy">
+        <p class="mu" style="font-size:.76rem">Clean and sanitise the probe before and after each use. Measure the thickest part.</p>
+        <button class="btn" style="width:100%" onclick="addTemp()"><i class="bi bi-plus-circle"></i> Add reading</button>
+      </div>
+      <div class="card"><h5>Temperature &amp; Time Log</h5><div class="sc" id="tList"></div></div>
+    </div>
+  </section>
+
+  <!-- HANDOVER -->
+  <section id="p_hand" class="hide">
+    <div class="grid a1">
+      <div class="card"><h5><i class="bi bi-arrow-left-right"></i> Shift Handover &amp; Release Check</h5>
+        <p class="mu" style="font-size:.78rem">Do not hand over unresolved food-safety risks without clear control and escalation.</p>
+        <div class="r2"><div><label>Date</label><input type="date" id="hDate"></div><div><label>Station</label><select id="hStation"></select></div></div>
+        <div class="r2"><div><label>From shift</label><input id="hFrom"></div><div><label>To shift</label><input id="hTo"></div></div>
+        <label>Stock / Par Status</label><input id="hStock"><label>Temperature / Time Status</label><input id="hTemp">
+        <label>Equipment / Maintenance Issue</label><input id="hEq"><label>Open Orders / Delays</label><input id="hOrd">
+        <label>Waste / Remakes</label><input id="hWaste"><label>Outstanding Corrective Action</label><input id="hCA">
+        <div class="r2"><div><label>Outgoing Supervisor</label><input id="hOut"></div><div><label>Incoming Supervisor</label><input id="hIn"></div></div>
+        <button class="btn" style="width:100%;margin-top:14px" onclick="addHand()"><i class="bi bi-check2-circle"></i> Save handover</button>
+      </div>
+      <div class="card"><h5>Handover History</h5><div id="hList"></div></div>
+    </div>
+  </section>
+
+  <section id="p_actions" class="hide"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h5><i class="bi bi-tools"></i> Non-Conformance &amp; Corrective Action Log</h5>
+    <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="aOpen" style="width:auto" onchange="renderActions()"> Open only</label></div>
+    <p class="mu" style="font-size:.8rem">Every failed check must be corrected, documented and verified before the station is released.</p><div id="aList"></div></div></section>
+
+  <section id="p_records" class="hide"><div class="card"><h5><i class="bi bi-archive"></i> Saved Audits</h5><input id="rQ" placeholder="Search outlet, checker or date" oninput="renderRecords()" style="margin-bottom:12px"><div class="sc" id="rList"></div></div></section>
+
+  <section id="p_standards" class="hide"><div class="card"><h5><i class="bi bi-book"></i> How to Use · Standards</h5><div id="stdList"></div></div></section>
+
+  <section id="p_settings" class="hide"><div class="grid g2">
+    <div class="card"><h5><i class="bi bi-download"></i> Backup &amp; Reports</h5>
+      <p class="mu" style="font-size:.82rem">Data is stored in this browser. Export a JSON backup to move between devices.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="exportData()"><i class="bi bi-download"></i> Export</button>
+      <button class="btn o" onclick="$('impF').click()"><i class="bi bi-upload"></i> Import</button><input type="file" id="impF" accept=".json" hidden onchange="importData(event)">
+      <button class="btn o" onclick="viewReport(db.audits[0]&&db.audits[0].id)"><i class="bi bi-printer"></i> Latest report</button></div></div>
+    <div class="card"><h5><i class="bi bi-database"></i> Data</h5>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn m" onclick="demo()"><i class="bi bi-magic"></i> Load sample data</button>
+      <button class="btn o" onclick="rmDemo()">Remove sample data</button><button class="btn d" onclick="wipe()"><i class="bi bi-trash"></i> Delete all</button></div>
+      <p id="sMsg" class="mu" style="font-size:.8rem"></p></div>
+  </div></section>
+  <footer>© WithStand Audit · Food Safety Management · <a class="dev" href="https://ghostkmr.github.io/2026/aboutdeveloper.html" target="_blank" rel="noopener">dev ghost.kmr</a></footer>
+</main>
+</div>
+
+<section id="report" class="wrap" style="padding-top:20px"></section>
+</div>
+
+<!-- CAMERA -->
+<input type="file" id="camNative" accept="image/*" capture="environment" hidden onchange="fileToPhoto(camT,this.files[0]);this.value=''">
+<div id="cam">
+  <div id="camMsg"></div><video id="vid" autoplay playsinline muted></video>
+  <div style="display:flex;gap:22px;align-items:center">
+    <button class="ib" onclick="flip()"><i class="bi bi-arrow-repeat"></i></button><button class="shut" onclick="snap()"></button><button class="ib" onclick="closeCam()"><i class="bi bi-x-lg"></i></button>
+  </div>
+</div>
+
+<script>
+/* ===================== DATA (from Excel) ===================== */
+const KEY='withstandWalk2026',PW='123456';
+
+/* DAILY WALK THRU — [checkpoint, how to verify/frequency] */
+const WALK=[
+{n:'Kitchen – General',i:'🏭',c:[
+["Chiller temperature 1°C–5°C","Cold holding — probe representative product; record actual reading."],
+["All products labelled and within expiry","Check date labels, FIFO/FEFO, discard expired items."],
+["All preparation items properly covered","Containers lidded, protected from contamination."],
+["Freezer temperature -18°C to -12°C","Record actual freezer temperature; check seal and frost."],
+["FIFO/FEFO followed","Observe stock rotation on shelves and containers."],
+["Receiving area clean and organised","Inspect receiving bay, floor, shelving and pest control."],
+["Ice machine clean inside and outside","Check for mould, scale, and cleaning log."],
+["Chemical cabinet clean and organised","Chemicals labelled, segregated from food, safety data sheets available."],
+["Dishwashing area clean and organised","Inspect sinks, drying racks and waste bins."],
+["Dishwashing machine working properly","Check temperature, chemical dosing and final rinse."]]},
+{n:'Maki / Sushi Station',i:'🍣',c:[
+["Sushi rice prepared according to standards","Check recipe, seasoning, texture and batch time."],
+["Rice preparation time recorded","Verify batch label and use-by time."],
+["Rice quality, texture and seasoning correct","Taste / inspect sample; compare to recipe card."],
+["Nori sheets clean, dry and properly stored","Inspect storage conditions; reject damp or damaged sheets."],
+["Fish and seafood fresh and properly stored","Check supplier label, receiving date, colour and smell."],
+["Vegetables washed, cut and labelled","Inspect prep, labels and container covers."],
+["All fillings covered and within expiry","Check labels, date marks and covers."],
+["Maki ingredients stored at correct temperature","Probe chilled ingredients; ensure ≤5°C."],
+["Sushi knives and cutting boards sanitised","Check sanitiser concentration and clean boards."],
+["Rice and filling portions correct","Compare sample roll to portion guide / recipe."],
+["Maki rolls properly cut and presented","Inspect shape, clean cuts and filling distribution."],
+["No cross-contamination","Observe raw / RTE separation and utensil use."]]},
+{n:'Fry Station',i:'🍤',c:[
+["Fryer clean and working properly","Inspect oil, baskets, filters and thermostat."],
+["Cooking oil clean and good quality","Check colour, smell, foaming and filtration log."],
+["Oil temperature checked","Record actual temperature; verify display."],
+["Products properly labelled","Check date labels and receiving info."],
+["Frozen products stored correctly","Verify freezer ≤-12°C and product condition."],
+["Chicken and meat products properly thawed","Check thawing method and temperature."],
+["Cooking time followed","Verify timer / batch record against product spec."],
+["Internal cooking temperature checked","Probe thickest part; record actual reading (≥75°C)."],
+["Correct portion and coating","Compare sample to spec / recipe."],
+["Fried products properly drained","Observe draining and holding time."],
+["No mixing of raw and cooked products","Check utensil and basket separation."],
+["Fry station clean and organised","Inspect floor, walls, equipment and waste."]]},
+{n:'Noodles Station',i:'🍜',c:[
+["Noodles properly stored and labelled","Check type, date, container and condition."],
+["Noodles within expiry","Verify label dates; discard expired."],
+["Correct noodle portions prepared","Check portion scale / scoop."],
+["Cooking water clean","Inspect clarity and refresh frequency."],
+["Cooking time followed","Verify timer and batch record."],
+["Vegetables washed and prepared","Inspect wash, cut and storage."],
+["Beef and chicken portions correct","Check cut, weight and label."],
+["Sauces prepared according to recipes","Verify recipe card and batch label."],
+["Ingredients covered and stored correctly","Check covers, labels and storage temperature."],
+["Final noodle presentation correct","Inspect bowl against build guide."],
+["Station clean and sanitised","Inspect surfaces, equipment and cleaning log."]]},
+{n:'Ramen Station',i:'🍥',c:[
+["Ramen broth prepared according to recipe","Check batch label, recipe and prep time."],
+["Broth temperature checked and recorded","Probe hot-held broth; record actual reading (≥60°C)."],
+["Broth taste and consistency correct","Taste with clean utensil; compare to standard."],
+["Beef properly stored and labelled","Check label, date and temperature."],
+["Chicken properly stored and labelled","Check label, date and temperature."],
+["Spicy beef separated from regular beef","Verify physical separation, labels and utensils."],
+["Corn, carrots, onion and bell pepper prepared","Inspect freshness, cut and storage."],
+["Vegetable mix fresh and properly stored","Check label, date and temperature."],
+["Noodles cooked according to standards","Verify timer, texture and batch."],
+["Correct protein and topping portions","Check weight / count against build guide."],
+["Ramen bowls clean and properly presented","Inspect bowl, arrangement and cleanliness."],
+["Final temperature and quality checked","Probe final bowl where required; record reading."]]},
+{n:'Production Area',i:'🏗️',c:[
+["Daily production sheet completed","Verify sheet entries and sign-off."],
+["Production follows par level","Compare production to par / forecast."],
+["Previous day's remaining stock checked","Inspect leftover stock, labels and disposition."],
+["Daily consumption recorded","Verify consumption log."],
+["Production request prepared","Check request document and quantities."],
+["All ingredients weighed and portioned","Observe scale use and batch records."],
+["Preparation dates and expiry dates labelled","Inspect all containers and labels."],
+["FIFO/FEFO followed","Observe stock rotation."],
+["Raw and cooked products separated","Inspect storage and prep area separation."],
+["All production containers covered","Check covers and protection."],
+["Waste recorded in wastage sheet","Review waste log and disposal."],
+["Production area clean and organised","Inspect surfaces, floor, shelving and equipment."]]},
+{n:'Dispatching / Expo Area',i:'📦',c:[
+["POS and delivery platforms working","Verify terminals, printers and app connectivity."],
+["Order tickets clearly visible","Check KDS / ticket rail and readability."],
+["Orders checked against tickets","Observe order verification process."],
+["Correct modifiers and special instructions followed","Compare ticket and prepared items."],
+["Correct sauces and condiments included","Verify packing against ticket / checklist."],
+["Correct packaging used","Inspect container, lid and seal integrity."],
+["Hot and cold products packed separately","Check packaging separation and temperature protection."],
+["Sushi and maki presentation checked","Inspect container, arrangement and lid closure."],
+["Ramen packaging checked for leakage","Inspect broth seal, lid and upright placement."],
+["Correct labels and order numbers attached","Compare label to POS / delivery app."],
+["All items checked before sealing","Observe final check and sealing."],
+["Rider handover accuracy checked","Verify order ID with rider / platform."],
+["Dispatch counter clean and organised","Inspect counter, bags and waste."]]}
+];
+
+/* LINE CHECK SHEET — [ingredient, quality/inspection standard] */
+const LINE=[
+{n:'Maki / Sushi Station',i:'🍣',c:[
+["Sushi rice","Fresh batch, correct texture and seasoning"],
+["Rice vinegar","Correct recipe and quantity"],
+["Sugar","Clean, dry and properly stored"],
+["Salt","Clean and dry"],
+["Nori sheets","Crisp, dry, no moisture or damage"],
+["Salmon","Fresh, approved supplier, correct storage"],
+["Tuna","Fresh, approved supplier, correct storage"],
+["Crab stick","Fresh, labelled and within shelf life"],
+["Shrimp","Fresh, properly cooked or stored as specified"],
+["Cucumber","Washed, fresh, seeds removed if required"],
+["Avocado","Fresh, correct ripeness, no browning"],
+["Carrot","Washed, peeled and julienned"],
+["Spring onion","Fresh and finely cut"],
+["Cream cheese","Correct temperature and portion"],
+["Japanese mayonnaise","Correct consistency and shelf life"],
+["Spicy mayonnaise","Correct recipe and spice level"],
+["Teriyaki sauce","Correct consistency and taste"],
+["Sesame seeds","Fresh, dry and properly stored"],
+["Pickled ginger","Clean container and correct portion"],
+["Wasabi","Fresh and correctly stored"],
+["Soy sauce","Correct container and clean dispensing area"]]},
+{n:'Fry Station',i:'🍤',c:[
+["Chicken","Fresh, correctly portioned and labelled"],
+["Shrimp","Fresh, cleaned and deveined as required"],
+["Fish","Fresh and correctly portioned"],
+["Squid","Fresh, cleaned and properly stored"],
+["Tempura flour","Dry, no lumps or contamination"],
+["All-purpose flour","Dry and properly stored"],
+["Corn flour","Dry and clean"],
+["Panko breadcrumbs","Dry, fresh and uncontaminated"],
+["Tempura batter","Correct consistency and preparation time"],
+["Eggs","Fresh and correctly stored"],
+["Cooking oil","Clean and within approved quality limits"],
+["Sweet potato","Fresh, washed and evenly sliced"],
+["Pumpkin","Fresh and properly cut"],
+["Eggplant","Fresh and properly cut"],
+["Onion","Fresh and properly sliced"],
+["Broccoli","Fresh and clean"],
+["French fries","Correct frozen storage and quality"],
+["Karaage seasoning","Correct recipe and quantity"],
+["Tonkatsu sauce","Correct taste and consistency"],
+["Spicy mayo","Fresh, labelled and correctly stored"]]},
+{n:'Noodles Station',i:'🍜',c:[
+["Ramen noodles","Correct type, texture and portion"],
+["Udon noodles","Correct type and storage"],
+["Yakisoba noodles","Fresh and properly stored"],
+["Beef strips","Fresh, correct cut and portion"],
+["Chicken strips","Fresh, correct cut and portion"],
+["Cabbage","Fresh and shredded correctly"],
+["Carrots","Washed and julienned"],
+["Bell peppers","Fresh and evenly sliced"],
+["Onion","Fresh and sliced"],
+["Spring onion","Fresh and finely chopped"],
+["Bean sprouts","Fresh, clean and crisp"],
+["Mushrooms","Fresh and properly sliced"],
+["Garlic","Fresh and minced"],
+["Ginger","Fresh and prepared correctly"],
+["Soy sauce","Correct recipe and quality"],
+["Oyster sauce","Correct storage and expiry"],
+["Mirin","Correct storage and recipe"],
+["Sesame oil","Fresh and correctly stored"],
+["Yakisoba sauce","Correct flavour and consistency"],
+["Sesame seeds","Clean and dry"]]},
+{n:'Ramen Station',i:'🍥',c:[
+["Chicken broth","Correct flavour, colour and consistency"],
+["Beef broth","Correct flavour and consistency"],
+["Spicy broth","Correct spice level and recipe"],
+["Ramen noodles","Correct portion and texture"],
+["Regular beef","Fresh and correct portion"],
+["Spicy beef","Properly separated and labelled"],
+["Chicken","Fresh and correctly portioned"],
+["Corn","Fresh and drained if required"],
+["Carrots","Fresh and evenly cut"],
+["Bell peppers","Fresh and evenly cut"],
+["Onion","Fresh and properly cut"],
+["Spring onion","Fresh and finely chopped"],
+["Bean sprouts","Fresh and clean"],
+["Mushrooms","Fresh and sliced"],
+["Boiled eggs","Correct cooking and storage"],
+["Nori garnish","Dry and crisp"],
+["Sesame seeds","Fresh and dry"],
+["Garlic oil","Correct recipe and storage"],
+["Chilli oil","Correct flavour and storage"],
+["Soy sauce","Correct quality and storage"],
+["Ramen seasoning","Correct recipe and portion"]]},
+{n:'Production / Preparation Area',i:'🏗️',c:[
+["Sushi rice","Daily batch and production quantity"],
+["Salmon portions","Correct weight and quantity"],
+["Tuna portions","Correct weight and quantity"],
+["Chicken portions","Correct weight and quantity"],
+["Beef portions","Correct weight and quantity"],
+["Shrimp portions","Correct weight and quantity"],
+["Maki vegetable preparation","Correct cut and quantity"],
+["Ramen broth","Correct batch and quantity"],
+["Noodle sauce","Correct batch and recipe"],
+["Spicy beef preparation","Correct batch and separation"],
+["Regular beef preparation","Correct batch and portion"],
+["Tempura batter","Fresh and correctly prepared"],
+["Sushi fillings","Prepared and portioned"],
+["Garnishes","Fresh and ready for service"],
+["Sauces and dressings","Correct recipe and shelf life"],
+["Packaging stock","Sufficient for daily production"]]},
+{n:'Expo / Dispatch',i:'📦',c:[
+["Sushi soy sauce","Correct quantity included"],
+["Wasabi","Included when required"],
+["Pickled ginger","Included when required"],
+["Spicy mayo","Correct order and portion"],
+["Teriyaki sauce","Correct order and portion"],
+["Ramen broth","Correct quantity and leak-proof packing"],
+["Noodle sauce","Correct order and quantity"],
+["Sesame garnish","Correct product garnish"],
+["Spring onion","Correct garnish"],
+["Chilli oil","Included when requested"],
+["Cutlery / chopsticks","Correct quantity"],
+["Napkins","Included"],
+["Order labels","Correct platform and order number"]]}
+];
+
+const STD=[
+["Purpose","Standardise daily walk-through and ingredient line checks for food safety, product quality, order accuracy, cleanliness and dispatch."],
+["How to complete","Enter date, outlet, checker and staff. For every checkpoint mark AM and PM Pass or Fail. For line checks mark each pass and record temperature where applicable."],
+["AM / PM","AM = opening / first walk-through; PM = evening / second walk-through. Both must be completed for a valid daily record."],
+["Escalation","Stop preparation / hold affected food or equipment when safety is uncertain. Inform the supervisor immediately. Do not release unsafe product. Record the issue in the Corrective Action Log."],
+["Temperature guidance","Chiller 1–5°C · Freezer -18 to -12°C · Hot holding ≥60°C · Cooking / reheating commonly ≥75°C at the core. Validate against Qatar requirements, product-specific procedures and your approved HACCP plan."],
+["Probe hygiene","Clean and sanitise the probe before and after each use. Measure the thickest part / representative portion and record actual readings in the Temperature Log."],
+["Allergens","Use current ingredient and allergen matrix. Prevent cross-contact with clean hands, utensils, surfaces and controlled ingredients. Escalate any uncertainty before preparing."],
+["Pass / Fail","Pass = standard met. Fail = standard not met and action required. Do not avoid a failed check."],
+["Frequency","Opening checks before production; service checks at the stated frequency and whenever conditions change; closing checks before sign-off."],
+["Management review","Supervisor reviews dashboard, verifies corrective actions, signs station checks and retains completed records according to company policy."]
+];
+
+/* ===================== STATE & HELPERS ===================== */
+const DK='wsWalkDraft',LF='lDraft',FIELDS=['fOutlet','fChecker','fStaff','fDate','fShift','fPeriod','fSum'];
+let dT,lT;
+let db={audits:[],lines:[],actions:[],temps:[],hands:[]};
+let cur={am:{},pm:{},note:{},photo:{}},st=0,ovPhoto='',t0=null,t1=null,extraN=0,camT=null,stream=null,face='environment';
+let curL={am:{},pm:{},temp:{},note:{}},lst=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ld=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>ld(new Date());
+const cls=p=>p==null?'pend':p>=90?'good':p>=75?'warn':'bad';
+const lbl=p=>p==null?'Not started':p>=90?'Strong':p>=75?'Needs improvement':'Action required';
+const fmt=d=>d?new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'—';
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'{}');db.audits=r.audits||[];db.lines=r.lines||[];db.actions=r.actions||[];db.temps=r.temps||[];db.hands=r.hands||[]}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){return false}}
+function persist(){if(!save())alert('Storage is full. Export a backup and delete old audits.');renderAll()}
+
+/* ===================== LOGIN / NAV ===================== */
+function login(){if($('pw').value===PW){localStorage.wsAuth=Date.now();enter()}else{$('lerr').textContent='Incorrect password. Please try again.';$('pw').value=''}}
+function enter(){$('login').style.display='none';$('app').classList.remove('hide');tab('dashboard')}
+function logout(){localStorage.removeItem('wsAuth');location.reload()}
+function theme(){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;$('thI').className=n==='dark'?'bi bi-sun':'bi bi-moon-stars';localStorage.wsTheme=n}
+function toggleSide(){if(innerWidth<=900)document.body.classList.toggle('so');else{document.body.classList.toggle('sc');localStorage.wsSide=document.body.classList.contains('sc')?'1':'0'}}
+function foldAll(){const c=[...document.querySelectorAll('#p_dashboard .card>h5')].map(h=>h.parentNode),shut=c.some(x=>!x.classList.contains('closed'));c.forEach(x=>x.classList.toggle('closed',shut))}
+document.addEventListener('click',e=>{const h=e.target.closest('.card>h5');if(h&&!e.target.closest('button,input,select,a'))h.parentNode.classList.toggle('closed')});
+
+function tab(t){
+  document.querySelectorAll('section[id^=p_]').forEach(s=>s.classList.add('hide'));
+  $('p_'+t).classList.remove('hide');
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));
+  document.body.classList.remove('rep','so');
+  const ac=document.querySelector('#nav a.on');if(ac)$('pgT').textContent=ac.textContent.trim();
+  if(t==='dashboard')dash();if(t==='records')renderRecords();if(t==='actions')renderActions();
+  if(t==='temps')renderTemps();if(t==='hand')renderHands();
+  window.scrollTo(0,0);
+}
+setInterval(()=>{const d=new Date();$('clk').textContent=d.toTimeString().slice(0,8)},1000);
+
+/* ===================== WALK-THROUGH ===================== */
+function wstat(i){let p=0,f=0,done=0;WALK[i].c.forEach((_,j)=>{const k=i+'_'+j;['am','pm'].forEach(x=>{const r=cur[x][k];if(r==='Pass'){p++;done++}else if(r==='Fail'){f++;done++}})});return{p,f,done,pct:p+f?Math.round(p/(p+f)*100):null}}
+function renderStations(){
+  $('stTabs').innerHTML=WALK.map((s,i)=>{const x=wstat(i);return `<button class="stab ${i===st?'on':''}" onclick="st=${i};renderStations()">${s.i} ${s.n}<small>${x.done}/${s.c.length*2}${x.pct!=null?' · '+x.pct+'%':''}</small></button>`}).join('');
+  const s=WALK[st];
+  $('stHead').innerHTML=`<b>${s.n}</b> — complete AM and PM checks. Mark Pass / Fail for each pass; add remarks or corrective action for every Fail.`;
+  $('list').innerHTML=s.c.map((c,j)=>{const k=st+'_'+j,am=cur.am[k],pm=cur.pm[k];
+    return `<div class="ci"><div class="t">${j+1}. ${esc(c[0])}</div>
+    <div class="v"><i class="bi bi-eye"></i> ${esc(c[1])}</div>
+    <div class="ch" style="margin:8px 0 0;gap:10px">
+      <div style="flex:1;min-width:120px"><div class="mu" style="font-size:.7rem;font-weight:700;margin-bottom:4px">AM</div>
+        <div class="amgrid"><button class="cb ${am==='Pass'?'amP':''}" onclick="setW('am','${k}','Pass')">Pass</button><button class="cb ${am==='Fail'?'amF':''}" onclick="setW('am','${k}','Fail')">Fail</button></div></div>
+      <div style="flex:1;min-width:120px"><div class="mu" style="font-size:.7rem;font-weight:700;margin-bottom:4px">PM</div>
+        <div class="amgrid"><button class="cb ${pm==='Pass'?'pmP':''}" onclick="setW('pm','${k}','Pass')">Pass</button><button class="cb ${pm==='Fail'?'pmF':''}" onclick="setW('pm','${k}','Fail')">Fail</button></div></div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn m s" onclick="openCam('${k}')"><i class="bi bi-camera"></i></button><button class="btn m s" onclick="$('lib${k}').click()"><i class="bi bi-image"></i></button>
+      <input type="file" id="lib${k}" accept="image/*" hidden onchange="fileToPhoto('${k}',this.files[0])">
+    </div>
+    <input placeholder="Remarks / corrective action (required for Fail)" value="${esc(cur.note[k]||'')}" oninput="cur.note['${k}']=this.value" style="margin-top:6px;${(am==='Fail'||pm==='Fail')?'border-color:var(--red)':''}">
+    ${cur.photo[k]?`<img class="ph" src="${cur.photo[k]}">`:''}</div>`}).join('');
+  score();
+}
+function setW(shift,k,v){cur[shift][k]=cur[shift][k]===v?undefined:v;if(!cur[shift][k])delete cur[shift][k];renderStations()}
+function markAll(v){WALK[st].c.forEach((_,j)=>{const k=st+'_'+j;if(!cur.am[k])cur.am[k]=v;if(!cur.pm[k])cur.pm[k]=v});renderStations()}
+function nextSt(){st=(st+1)%WALK.length;renderStations();window.scrollTo({top:$('stTabs').offsetTop-120,behavior:'smooth'})}
+function wtotals(am,pm){let p=0,f=0;Object.values(am).forEach(v=>{if(v==='Pass')p++;else if(v==='Fail')f++});Object.values(pm).forEach(v=>{if(v==='Pass')p++;else if(v==='Fail')f++});return{p,f,pct:p+f?Math.round(p/(p+f)*100):null}}
+function score(){
+  draftW();
+  const t=wtotals(cur.am,cur.pm),tot=WALK.reduce((a,s)=>a+s.c.length*2,0);
+  $('sVal').textContent=(t.pct||0)+'%';$('sBar').style.width=(t.pct||0)+'%';
+  $('sLbl').textContent=lbl(t.pct);$('sLbl').className='b '+cls(t.pct);
+  $('sInfo').textContent=`${t.p} Pass · ${t.f} Fail · ${tot-t.p-t.f} Pending (AM+PM)`;
+}
+function startV(){draftW();t0=new Date();t1=null;$('tS').textContent=fmt(t0);$('tE').textContent='--:--';$('bS').disabled=true;$('bF').disabled=false}
+function finishV(){if(!t0)return;draftW();t1=new Date();$('tE').textContent=fmt(t1);$('bF').disabled=true}
+function addExtra(){extraN++;const d=document.createElement('div');d.className='ar';d.innerHTML=`<input placeholder="Title" class="xt"><input placeholder="Details" class="xd"><button class="btn d s" onclick="this.parentNode.remove()"><i class="bi bi-x-lg"></i></button>`;$('extra').appendChild(d)}
+function getExtra(){return[...document.querySelectorAll('#extra .ar')].map(r=>({title:r.querySelector('.xt').value.trim(),details:r.querySelector('.xd').value.trim()})).filter(x=>x.title||x.details)}
+function saveWalk(){
+  const outlet=$('fOutlet').value.trim(),checker=$('fChecker').value.trim();
+  if(!outlet||!checker){alert('Please enter the outlet and checker / supervisor.');return}
+  const t=wtotals(cur.am,cur.pm);
+  if(!t.p&&!t.f){alert('Please complete at least one AM or PM check.');return}
+  const miss=[];Object.keys({...cur.am,...cur.pm}).forEach(k=>{if((cur.am[k]==='Fail'||cur.pm[k]==='Fail')&&!(cur.note[k]||'').trim())miss.push(k)});
+  if(miss.length&&!confirm(miss.length+' failed check(s) have no remarks / corrective action. Save anyway?'))return;
+  const stations=WALK.map((s,i)=>{const x=wstat(i);return{n:s.n,p:x.p,f:x.f,na:0,pct:x.pct}});
+  const checks=[];WALK.forEach((s,i)=>s.c.forEach((c,j)=>{const k=i+'_'+j;if(cur.am[k]||cur.pm[k])checks.push({s:i,j,std:c[0],am:cur.am[k]||'',pm:cur.pm[k]||'',note:cur.note[k]||'',photo:cur.photo[k]||''})}));
+  const a={id:'W'+Date.now(),outlet,checker,staff:$('fStaff').value.trim(),date:$('fDate').value||today(),shift:$('fShift').value,period:$('fPeriod').value,
+    summary:$('fSum').value.trim(),photo:ovPhoto,extra:getExtra(),stations,checks,score:t.pct??0,pass:t.p,fail:t.f,na:0,start:t0?t0.toISOString():'',end:t1?t1.toISOString():''};
+  db.audits.unshift(a);
+  checks.filter(c=>c.am==='Fail'||c.pm==='Fail').forEach((c,n)=>db.actions.unshift({id:'CA'+Date.now()+n,aid:a.id,outlet,date:a.date,station:WALK[c.s].n,issue:c.std,fix:c.note,root:'',prev:'',owner:'',due:'',ver:'',status:'Open'}));
+  if(!save()){a.photo='';a.checks.forEach(c=>c.photo='');if(!save()){db.audits.shift();db.actions.splice(0,checks.filter(c=>c.am==='Fail'||c.pm==='Fail').length);alert('Storage is full. Export a backup and delete old audits, then save again.');return}alert('Storage is nearly full, so photos were not kept for this audit. Export a backup soon.')}
+  renderAll();alert(`Walk-through saved. ${t.f} corrective action(s) created.`);resetWalk(false);tab('dashboard')
+}
+function resetWalk(ask){
+  if(ask&&!confirm('Clear the current walk-through form?'))return;
+  cur={am:{},pm:{},note:{},photo:{}};st=0;ovPhoto='';t0=t1=null;
+  ['fOutlet','fChecker','fStaff','fSum'].forEach(i=>$(i).value='');
+  $('ovPrev').innerHTML='';$('extra').innerHTML='';$('tS').textContent=$('tE').textContent='--:--';$('bS').disabled=false;$('bF').disabled=true;
+  $('fDate').value=today();renderStations();clearTimeout(dT);localStorage.removeItem(DK)
+}
+function draftW(){clearTimeout(dT);dT=setTimeout(()=>{const o={f:{},st,t0:t0&&t0.toISOString(),t1:t1&&t1.toISOString(),x:getExtra(),cur:{am:cur.am,pm:cur.pm,note:cur.note,photo:cur.photo},ov:ovPhoto};FIELDS.forEach(i=>o.f[i]=$(i).value);
+  try{localStorage.setItem(DK,JSON.stringify(o))}catch(e){try{o.cur.photo={};o.ov='';localStorage.setItem(DK,JSON.stringify(o))}catch(_){}}},400)}
+function restoreDraft(){try{const o=JSON.parse(localStorage.getItem(DK)||'null');if(!o)return;
+  FIELDS.forEach(i=>{if(o.f&&o.f[i]!=null)$(i).value=o.f[i]});cur={am:o.cur.am||{},pm:o.cur.pm||{},note:o.cur.note||{},photo:o.cur.photo||{}};st=o.st||0;ovPhoto=o.ov||'';
+  if(ovPhoto)$('ovPrev').innerHTML=`<img class="ph" src="${ovPhoto}">`;
+  if(o.t0){t0=new Date(o.t0);$('tS').textContent=fmt(t0);$('bS').disabled=true;$('bF').disabled=false}
+  if(o.t1){t1=new Date(o.t1);$('tE').textContent=fmt(t1);$('bF').disabled=true}
+  (o.x||[]).forEach(x=>{addExtra();const r=$('extra').lastChild;r.querySelector('.xt').value=x.title;r.querySelector('.xd').value=x.details})}catch(e){}}
+
+/* ===================== LINE CHECK ===================== */
+function ingScore(){
+  let p=0,f=0,done=0;
+  Object.values(curL.am).forEach(v=>{if(v==='Pass'){p++;done++}else if(v==='Fail'){f++;done++}});
+  Object.values(curL.pm).forEach(v=>{if(v==='Pass'){p++;done++}else if(v==='Fail'){f++;done++}});
+  return{p,f,done,pct:p+f?Math.round(p/(p+f)*100):null};
+}
+function renderLine(){
+  $('ingTabs').innerHTML=LINE.map((s,i)=>{let d=0;LINE[i].c.forEach((_,j)=>{const k=i+'_'+j;if(curL.am[k]||curL.pm[k])d++});return `<button class="stab ${i===lst?'on':''}" onclick="lst=${i};renderLine()">${s.i} ${s.n}<small>${d}/${s.c.length}</small></button>`}).join('');
+  const s=LINE[lst];
+  $('ingList').innerHTML=`<div class="inghead"><div>Ingredient</div><div>Quality / Inspection Standard</div><div>AM</div><div>PM</div><div>Temperature</div><div>Remark</div></div>`+s.c.map((c,j)=>{const k=lst+'_'+j,am=curL.am[k],pm=curL.pm[k];
+    return `<div class="ing"><div class="nm">${esc(c[0])}</div><div class="std">${esc(c[1])}</div>
+    <div class="cell"><button class="${am==='Pass'?'P':''}" onclick="setL('am','${k}','Pass')" title="AM Pass">AM ✓</button><button class="${am==='Fail'?'F':''}" onclick="setL('am','${k}','Fail')" title="AM Fail">AM ✕</button></div>
+    <div class="cell"><button class="${pm==='Pass'?'P':''}" onclick="setL('pm','${k}','Pass')" title="PM Pass">PM ✓</button><button class="${pm==='Fail'?'F':''}" onclick="setL('pm','${k}','Fail')" title="PM Fail">PM ✕</button></div>
+    <div class="temp"><input type="number" step="0.1" placeholder="°C" value="${esc(curL.temp[k]||'')}" oninput="curL.temp['${k}']=this.value"></div>
+    <div class="rm"><input placeholder="Remark / action" value="${esc(curL.note[k]||'')}" oninput="curL.note['${k}']=this.value"></div></div>`}).join('');
+  lineScore();
+}
+function setL(shift,k,v){curL[shift][k]=curL[shift][k]===v?undefined:v;if(!curL[shift][k])delete curL[shift][k];renderLine()}
+function markAllIng(v){LINE[lst].c.forEach((_,j)=>{const k=lst+'_'+j;if(!curL.am[k])curL.am[k]=v;if(!curL.pm[k])curL.pm[k]=v});renderLine()}
+function nextIng(){lst=(lst+1)%LINE.length;renderLine();window.scrollTo({top:$('ingTabs').offsetTop-120,behavior:'smooth'})}
+function lineScore(){const t=ingScore();$('lVal').textContent=(t.pct||0)+'%';$('lBar').style.width=(t.pct||0)+'%';$('lLbl').textContent=lbl(t.pct);$('lLbl').className='b '+cls(t.pct);$('lInfo').textContent=`${t.p} Pass · ${t.f} Fail · ${LINE.reduce((a,s)=>a+s.c.length*2,0)-t.p-t.f} Pending (AM+PM)`;draftL()}
+function saveLine(){
+  const outlet=$('lOutlet').value.trim(),checker=$('lChecker').value.trim();
+  if(!outlet||!checker){alert('Please enter the outlet and checker.');return}
+  const t=ingScore();if(!t.p&&!t.f){alert('Please complete at least one AM or PM line check.');return}
+  const items=[];LINE.forEach((s,i)=>s.c.forEach((c,j)=>{const k=i+'_'+j;if(curL.am[k]||curL.pm[k]||curL.temp[k]||curL.note[k])items.push({s:i,j,ing:c[0],std:c[1],am:curL.am[k]||'',pm:curL.pm[k]||'',temp:curL.temp[k]||'',note:curL.note[k]||''})}));
+  const a={id:'L'+Date.now(),outlet,checker,date:$('lDate').value||today(),shift:$('lShift').value,period:$('lPeriod').value,summary:$('lSum').value.trim(),items,score:t.pct??0,pass:t.p,fail:t.f,na:0,type:'line'};
+  db.lines.unshift(a);
+  items.filter(x=>x.am==='Fail'||x.pm==='Fail').forEach((c,n)=>db.actions.unshift({id:'CA'+Date.now()+n,aid:a.id,outlet,date:a.date,station:LINE[c.s].n,issue:'Line check: '+c.ing+(c.temp?' at '+c.temp+'°C':''),fix:c.note,root:'',prev:'',owner:'',due:'',ver:'',status:'Open'}));
+  if(!save()){db.lines.shift();alert('Storage full. Export backup and delete old records.');return}
+  alert(`Line check saved. ${t.f} corrective action(s) created.`);resetLine(false);renderAll();tab('dashboard')
+}
+function resetLine(ask){
+  if(ask&&!confirm('Clear the current line check form?'))return;
+  curL={am:{},pm:{},temp:{},note:{}};lst=0;['lOutlet','lChecker','lSum'].forEach(i=>$(i).value='');$('lDate').value=today();renderLine();clearTimeout(lT);localStorage.removeItem(LF)
+}
+function draftL(){clearTimeout(lT);lT=setTimeout(()=>{try{localStorage.setItem(LF,JSON.stringify({f:{outlet:$('lOutlet').value,checker:$('lChecker').value,date:$('lDate').value,shift:$('lShift').value,period:$('lPeriod').value,sum:$('lSum').value},lst,curL}))}catch(e){}},400)}
+function restoreLine(){try{const o=JSON.parse(localStorage.getItem(LF)||'null');if(!o)return;const f=o.f||{};if(f.outlet)$('lOutlet').value=f.outlet;if(f.checker)$('lChecker').value=f.checker;if(f.date)$('lDate').value=f.date;if(f.shift)$('lShift').value=f.shift;if(f.period)$('lPeriod').value=f.period;if(f.sum)$('lSum').value=f.sum;curL=o.curL||{am:{},pm:{},temp:{},note:{}};lst=o.lst||0}catch(e){}}
+
+/* ===================== PHOTOS / CAMERA ===================== */
+function shrink(src,w,h,cb){const k=Math.min(1,800/Math.max(w,h)),c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(src,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.65))}
+function fileToPhoto(t,f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>shrink(im,im.width,im.height,d=>{applyPhoto(t,d);URL.revokeObjectURL(u)});im.onerror=()=>{URL.revokeObjectURL(u);alert('This photo format is not supported. Please try another photo.')};im.src=u}
+function applyPhoto(t,u){if(t==='ov'){ovPhoto=u;$('ovPrev').innerHTML=`<img class="ph" src="${u}">`}else{cur.photo[t]=u;renderStations()}}
+async function openCam(t){camT=t;
+  if(matchMedia('(pointer:coarse)').matches||!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('camNative').click();return}
+  $('cam').style.display='flex';$('camMsg').textContent='Starting camera…';
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face}},audio:false});$('vid').srcObject=stream;await $('vid').play();$('camMsg').textContent=''}
+  catch(e){$('camMsg').innerHTML='Camera unavailable on this device/browser.<br><button class="btn" style="margin-top:8px" onclick="closeCam();$(\'camNative\').click()">Take / choose a photo</button>'}}
+function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').style.display='none'}
+function flip(){face=face==='environment'?'user':'environment';closeCam();openCam(camT)}
+function snap(){const v=$('vid');if(!v.videoWidth)return;shrink(v,v.videoWidth,v.videoHeight,u=>{applyPhoto(camT,u);closeCam()})}
+
+/* ===================== TEMPS / HANDOVER / ACTIONS / RECORDS ===================== */
+const tOK=(v,l)=>l.startsWith('Cold')?v<=5:l.startsWith('Hot')?v>=60:v>=75;
+function addTemp(){
+  const v=parseFloat($('tRead').value);if(isNaN(v)||!$('tFood').value.trim()){alert('Enter the food / equipment and a reading.');return}
+  const lim=$('tLim').value,ok=tOK(v,lim),r={id:'T'+Date.now(),date:$('tDate').value||today(),time:$('tTime').value,outlet:$('tOutlet').value.trim(),station:$('tStation').value,food:$('tFood').value.trim(),val:v,lim,ok,act:$('tAct').value.trim(),by:$('tBy').value.trim()};
+  db.temps.unshift(r);
+  if(!ok)db.actions.unshift({id:'CA'+Date.now(),aid:'',outlet:r.outlet,date:r.date,station:r.station,issue:`Temperature breach: ${r.food} at ${v}°C (limit ${lim})`,fix:r.act,root:'',prev:'',owner:r.by,due:'',ver:'',status:'Open'});
+  ['tRead','tFood','tAct'].forEach(i=>$(i).value='');persist();renderTemps()
+}
+function renderTemps(){
+  $('tList').innerHTML=db.temps.length?`<table><thead><tr><th>Date / Time</th><th>Station</th><th>Food / Equipment</th><th>°C</th><th>Limit</th><th>Result</th><th>Action</th><th></th></tr></thead><tbody>${db.temps.slice(0,60).map(t=>`<tr><td>${esc(t.date)}<br><small class="mu">${esc(t.time||'')} ${esc(t.outlet)}</small></td><td>${esc(t.station)}</td><td>${esc(t.food)}</td><td><b>${t.val}</b></td><td>${esc(t.lim)}</td><td><span class="b ${t.ok?'good':'bad'}">${t.ok?'Pass':'Fail'}</span></td><td>${esc(t.act||'—')}<br><small class="mu">${esc(t.by)}</small></td><td><button class="btn d s" onclick="delT('${t.id}')"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table>`:'<p class="mu" style="text-align:center;padding:24px">No readings recorded yet.</p>'
+}
+function delT(id){db.temps=db.temps.filter(t=>t.id!==id);persist();renderTemps()}
+function addHand(){
+  const g=i=>$(i).value.trim();
+  if(!g('hOut')||!g('hIn')){alert('Outgoing and incoming supervisors are required.');return}
+  db.hands.unshift({id:'H'+Date.now(),date:$('hDate').value||today(),station:$('hStation').value,from:g('hFrom'),to:g('hTo'),stock:g('hStock'),temp:g('hTemp'),eq:g('hEq'),ord:g('hOrd'),waste:g('hWaste'),ca:g('hCA'),out:g('hOut'),inc:g('hIn')});
+  ['hStock','hTemp','hEq','hOrd','hWaste','hCA'].forEach(i=>$(i).value='');persist();renderHands()
+}
+function renderHands(){
+  $('hList').innerHTML=db.hands.length?db.hands.slice(0,30).map(h=>`<div class="ac"><div style="display:flex;justify-content:space-between"><b>${esc(h.station)}</b><span class="mu">${esc(h.date)}</span></div>
+  <div class="mu" style="font-size:.8rem">${esc(h.from)} → ${esc(h.to)} · ${esc(h.out)} ⇄ ${esc(h.inc)}</div>
+  <div style="font-size:.82rem;margin-top:6px">${[['Stock',h.stock],['Temp/Time',h.temp],['Equipment',h.eq],['Orders',h.ord],['Waste',h.waste],['Outstanding CA',h.ca]].filter(x=>x[1]).map(x=>`<b>${x[0]}:</b> ${esc(x[1])}`).join(' · ')||'No issues noted.'}</div>
+  <button class="btn d s" style="margin-top:8px" onclick="db.hands=db.hands.filter(x=>x.id!=='${h.id}');persist();renderHands()">Delete</button></div>`).join(''):'<p class="mu" style="text-align:center;padding:24px">No handovers recorded yet.</p>'
+}
+function renderActions(){
+  const l=db.actions.filter(a=>!$('aOpen').checked||(a.status!=='Resolved'&&a.status!=='Verified'));
+  $('aList').innerHTML=l.length?l.map(a=>`<div class="ac"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><div><b>${esc(a.outlet)}</b> · ${esc(a.station)}<div style="font-size:.85rem">${esc(a.issue)}</div></div><span class="mu">${esc(a.date)}</span></div>
+  <div class="r4" style="margin-top:10px">
+  <div><label>Immediate correction</label><input value="${esc(a.fix)}" onchange="upd('${a.id}','fix',this.value)"></div>
+  <div><label>Root cause</label><input value="${esc(a.root)}" onchange="upd('${a.id}','root',this.value)"></div>
+  <div><label>Preventive action</label><input value="${esc(a.prev)}" onchange="upd('${a.id}','prev',this.value)"></div>
+  <div><label>Owner</label><input value="${esc(a.owner)}" onchange="upd('${a.id}','owner',this.value)"></div>
+  <div><label>Target date</label><input type="date" value="${esc(a.due)}" onchange="upd('${a.id}','due',this.value)"></div>
+  <div><label>Verified by</label><input value="${esc(a.ver)}" onchange="upd('${a.id}','ver',this.value)"></div>
+  <div><label>Status</label><select onchange="upd('${a.id}','status',this.value)">${['Open','In progress','Resolved','Verified'].map(s=>`<option ${a.status===s?'selected':''}>${s}</option>`).join('')}</select></div></div></div>`).join(''):'<p class="mu" style="text-align:center;padding:24px">No corrective actions.</p>'
+}
+function upd(id,k,v){const a=db.actions.find(x=>x.id===id);if(a){a[k]=v;save()}}
+function renderRecords(){
+  const q=($('rQ').value||'').toLowerCase();
+  const all=[...db.audits.map(a=>({...a,_t:'walk'})),...db.lines.map(a=>({...a,_t:'line'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const l=all.filter(a=>[a.outlet,a.checker,a.date].join(' ').toLowerCase().includes(q));
+  $('rList').innerHTML=l.length?`<table><thead><tr><th>Date</th><th>Type</th><th>Outlet</th><th>Checker</th><th>Score</th><th>Fails</th><th></th></tr></thead><tbody>${l.map(a=>`<tr><td>${esc(a.date)}<br><small class="mu">${esc(a.shift||'')} · ${esc(a.period||'')}</small></td><td><span class="b ${a._t==='line'?'warn':'good'}">${a._t==='line'?'Line':'Walk'}</span></td><td><b>${esc(a.outlet)}</b></td><td>${esc(a.checker)}</td><td><span class="b ${cls(a.score)}">${a.score}%</span></td><td>${a.fail}</td>
+  <td style="white-space:nowrap"><button class="btn o s" onclick="viewReport('${a.id}','${a._t}')"><i class="bi bi-file-earmark-text"></i> Report</button> <button class="btn d s" onclick="delRecord('${a.id}','${a._t}')"><i class="bi bi-trash"></i></button></td></tr>`).join('')}</tbody></table>`:'<p class="mu" style="text-align:center;padding:24px">No saved records yet.</p>'
+}
+function delRecord(id,type){
+  if(!confirm('Delete this record and its linked corrective actions?'))return;
+  if(type==='line'){db.lines=db.lines.filter(a=>a.id!==id)}else{db.audits=db.audits.filter(a=>a.id!==id)}
+  db.actions=db.actions.filter(a=>a.aid!==id);persist();renderRecords()
+}
+
+/* ===================== DASHBOARD ===================== */
+function dash(){
+  const sel=$('dOutlet'),old=sel.value,all=[...db.audits,...db.lines],outs=[...new Set(all.map(a=>a.outlet))];
+  sel.innerHTML='<option value="">All outlets</option>'+outs.map(o=>`<option ${o===old?'selected':''}>${esc(o)}</option>`).join('');
+  const of=sel.value,A=all.filter(a=>!of||a.outlet===of),has=all.length>0;
+  $('dEmpty').classList.toggle('hide',has);$('dBody').classList.toggle('hide',!has);if(!has)return;
+  const avg=A.length?Math.round(A.reduce((s,a)=>s+a.score,0)/A.length):0;
+  const P=A.reduce((s,a)=>s+a.pass,0),F=A.reduce((s,a)=>s+a.fail,0),N=A.reduce((s,a)=>s+(a.na||0),0);
+  const acts=db.actions.filter(a=>!of||a.outlet===of),open=acts.filter(a=>a.status!=='Resolved'&&a.status!=='Verified').length;
+  const T=db.temps.filter(t=>!of||t.outlet===of),tp=T.length?Math.round(T.filter(t=>t.ok).length/T.length*100):null;
+  const k=[['bi-shield-check','Avg compliance',avg+'%'],['bi-clipboard-data','Audits',A.length],['bi-x-octagon','Failed checks',F],['bi-tools','Open actions',open],['bi-thermometer-half','Temp compliance',tp==null?'—':tp+'%'],['bi-shop','Outlets',of?1:outs.length]];
+  $('kpis').innerHTML=k.map(x=>`<div class="card kpi"><i class="bi ${x[0]}"></i><h3>${x[2]}</h3><small>${x[1]}</small></div>`).join('');
+  const S=[...A].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).slice(-(innerWidth<520?8:12)),W=Math.max(280,Math.min(760,Math.round($('trend').clientWidth||$('trend').parentNode.clientWidth-40||600))),H=W<420?200:210;
+  if(S.length){const x=i=>S.length===1?W/2:40+i*(W-70)/(S.length-1),y=v=>H-35-(v/100)*(H-60);
+    $('trend').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%">${[0,50,75,90,100].map(g=>`<line x1="30" x2="${W-10}" y1="${y(g)}" y2="${y(g)}" stroke="var(--bd)" ${g===90?'stroke-dasharray="5" stroke="var(--ok)"':''}/><text x="2" y="${y(g)+4}" font-size="10" fill="var(--mu)">${g}</text>`).join('')}
+    <polyline fill="none" stroke="var(--g)" stroke-width="3" points="${S.map((a,i)=>x(i)+','+y(a.score)).join(' ')}"/>
+    ${S.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a.score)}" r="5" fill="${a.score>=90?'var(--ok)':a.score>=75?'var(--amb)':'var(--red)'}"/><text x="${x(i)}" y="${y(a.score)-10}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--tx)">${a.score}</text>${(S.length<=8||i%2===0||i===S.length-1)?`<text x="${x(i)}" y="${H-12}" font-size="9" text-anchor="middle" fill="var(--mu)">${(a.date||'').slice(5)}</text>`:''}`).join('')}</svg><div class="mu" style="font-size:.72rem">Dashed line = 90% target</div>`}
+  const tot=P+F+N||1,C=2*Math.PI*45;let off=0;
+  const seg=[[P,'var(--ok)','Pass'],[F,'var(--red)','Fail'],[N,'var(--amb)','N/A']];
+  $('donut').innerHTML=`<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center"><svg viewBox="0 0 120 120" width="150"><g transform="rotate(-90 60 60)">${seg.map(s=>{const l=s[0]/tot*C,e=`<circle cx="60" cy="60" r="45" fill="none" stroke="${s[1]}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}"/>`;off+=l;return e}).join('')}</g><text x="60" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="var(--tx)">${avg}%</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="var(--mu)">compliance</text></svg>
+  <div>${seg.map(s=>`<div style="margin:6px 0;font-size:.85rem"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s[1]};margin-right:6px"></span>${s[2]}: <b>${s[0]}</b> (${Math.round(s[0]/tot*100)}%)</div>`).join('')}</div></div>`;
+  $('stBars').innerHTML=WALK.map((s,i)=>{const v=A.filter(a=>a.stations).map(a=>a.stations[i]&&a.stations[i].pct).filter(x=>x!=null),p=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
+    return `<div class="row"><div class="l">${s.i} ${s.n}</div><div class="bar"><div style="width:${p||0}%;background:${p==null?'var(--bd)':p>=90?'var(--ok)':p>=75?'var(--amb)':'var(--red)'}"></div></div><div class="v">${p==null?'—':p+'%'}</div></div>`}).join('');
+  const m={};all.forEach(a=>{(m[a.outlet]=m[a.outlet]||{s:0,n:0,f:0});m[a.outlet].s+=a.score;m[a.outlet].n++;m[a.outlet].f+=a.fail});
+  const R=Object.entries(m).map(([n,v])=>({n,p:Math.round(v.s/v.n),c:v.n,f:v.f})).sort((a,b)=>b.p-a.p);
+  $('outRank').innerHTML=`<table><thead><tr><th>#</th><th>Outlet</th><th>Avg</th><th>Audits</th><th>Fails</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td>${i===0?'🏆':i+1}</td><td><b>${esc(r.n)}</b></td><td><span class="b ${cls(r.p)}">${r.p}%</span></td><td>${r.c}</td><td>${r.f}</td></tr>`).join('')}</tbody></table>`;
+  const fm={};all.forEach(a=>(a.checks||[]).filter(c=>(c.res==='Fail'||c.am==='Fail'||c.pm==='Fail')).forEach(c=>{const key=c.s+'|'+c.std;fm[key]=(fm[key]||0)+1}));
+  const TF=Object.entries(fm).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=TF.length?TF[0][1]:1;
+  $('topFail').innerHTML=TF.length?TF.map(([k,n])=>{const[s,t]=k.split('|');const nm=WALK[s]?WALK[s].n:LINE[s]?LINE[s].n:'—';return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:.82rem;gap:8px"><span><b>${nm}</b> · ${esc(t)}</span><b style="color:var(--red)">${n}×</b></div><div class="bar" style="margin-top:4px"><div style="width:${n/mx*100}%;background:var(--red)"></div></div></div>`}).join(''):'<p class="mu">No failed checks 🎉</p>';
+  $('recent').innerHTML=`<table><tbody>${[...A].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6).map(a=>`<tr><td><b>${esc(a.outlet)}</b><br><small class="mu">${esc(a.date||'')} · ${esc(a.checker||'')}${a.type?' · Line':' · Walk'}</small></td><td style="text-align:right"><span class="b ${cls(a.score)}">${a.score}%</span><br><small class="mu">${a.fail} fail</small></td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ===================== REPORT ===================== */
+function viewReport(id,type){
+  const a=type==='line'?db.lines.find(x=>x.id===id):db.audits.find(x=>x.id===id);if(!a){alert('Save an audit first.');return}
+  const acts=db.actions.filter(x=>x.aid===a.id);
+  if(type==='line'){
+    $('report').innerHTML=`<div style="text-align:left;margin-bottom:6px"><a class="dev" style="font-size:.8rem" href="https://ghostkmr.github.io/2026/aboutdeveloper.html" target="_blank" rel="noopener">dev ghost.kmr</a></div><div class="np" style="display:flex;gap:8px;margin-bottom:12px"><button class="btn o" onclick="tab('records')"><i class="bi bi-arrow-left"></i> Back</button><button class="btn" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save PDF</button></div>
+    <div class="card"><div style="text-align:center"><h2 style="color:var(--g);margin:0">Line Check Report</h2><p class="mu">${esc(a.outlet)} · WithStand Japanese Concept Cloud Kitchen</p></div>
+    <table><tr><th>Date</th><td>${esc(a.date)}</td><th>Shift / Period</th><td>${esc(a.shift)} / ${esc(a.period||'—')}</td></tr><tr><th>Checker</th><td>${esc(a.checker)}</td><th>Score</th><td><b style="font-size:1.3rem;color:var(--g)">${a.score}%</b> <span class="b ${cls(a.score)}">${lbl(a.score)}</span></td></tr></table>
+    ${LINE.map((s,i)=>{const c=a.items.filter(x=>x.s===i);return c.length?`<h4>${s.i} ${s.n}</h4><div class="sc"><table><thead><tr><th>Ingredient</th><th>Standard</th><th>AM</th><th>PM</th><th>°C</th><th>Remark</th></tr></thead><tbody>${c.map(x=>`<tr><td>${esc(x.ing)}</td><td>${esc(x.std)}</td><td>${esc(x.am||'—')}</td><td>${esc(x.pm||'—')}</td><td>${esc(x.temp||'—')}</td><td>${esc(x.note||'—')}</td></tr>`).join('')}</tbody></table></div>`:''}).join('')}
+    <h4>Corrective actions</h4>${acts.length?acts.map(x=>`<p style="margin:4px 0">• ${esc(x.station)}: ${esc(x.issue)} — <b>${esc(x.status)}</b> · Owner: ${esc(x.owner||'—')} · Due: ${esc(x.due||'—')}</p>`).join(''):'<p>None recorded.</p>'}
+    <p class="mu" style="margin-top:20px;font-size:.78rem">Supervisor sign-off: ______________________ &nbsp; Date: ____________</p></div>`;
+  }else{
+    $('report').innerHTML=`<div style="text-align:left;margin-bottom:6px"><a class="dev" style="font-size:.8rem" href="https://ghostkmr.github.io/2026/aboutdeveloper.html" target="_blank" rel="noopener">dev ghost.kmr</a></div><div class="np" style="display:flex;gap:8px;margin-bottom:12px"><button class="btn o" onclick="tab('records')"><i class="bi bi-arrow-left"></i> Back</button><button class="btn" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save PDF</button></div>
+    <div class="card"><div style="text-align:center"><h2 style="color:var(--g);margin:0">Daily Walk-Through Report</h2><p class="mu">${esc(a.outlet)} · WithStand Japanese Concept Cloud Kitchen</p></div>
+    <table><tr><th>Date</th><td>${esc(a.date)}</td><th>Shift / Period</th><td>${esc(a.shift)} / ${esc(a.period||'—')}</td></tr><tr><th>Start</th><td>${fmt(a.start)}</td><th>End</th><td>${fmt(a.end)}</td></tr><tr><th>Checker</th><td>${esc(a.checker)}</td><th>Staff</th><td>${esc(a.staff||'—')}</td></tr>
+    <tr><th>Score</th><td colspan="3"><b style="font-size:1.4rem;color:var(--g)">${a.score}%</b> — ${a.pass} Pass · ${a.fail} Fail <span class="b ${cls(a.score)}">${lbl(a.score)}</span></td></tr></table>
+    <h4>Station compliance</h4><table><thead><tr><th>Station</th><th>Pass</th><th>Fail</th><th>Compliance</th></tr></thead><tbody>${a.stations.map(s=>`<tr><td>${esc(s.n)}</td><td>${s.p}</td><td>${s.f}</td><td>${s.pct==null?'—':s.pct+'%'}</td></tr>`).join('')}</tbody></table>
+    <h4>General observations</h4><p>${esc(a.summary||'—')}</p>${a.photo?`<img class="ph" src="${a.photo}">`:''}
+    ${a.extra&&a.extra.length?`<h4>Additional information</h4><table>${a.extra.map(x=>`<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.details)}</td></tr>`).join('')}</table>`:''}
+    ${WALK.map((s,i)=>{const c=a.checks.filter(x=>x.s===i);return c.length?`<h4>${s.i} ${s.n}</h4><div class="sc"><table><thead><tr><th>Check point</th><th>AM</th><th>PM</th><th>Remarks</th></tr></thead><tbody>${c.map(x=>`<tr><td>${esc(x.std)}</td><td><span class="b ${x.am==='Pass'?'good':x.am==='Fail'?'bad':'pend'}">${x.am||'—'}</span></td><td><span class="b ${x.pm==='Pass'?'good':x.pm==='Fail'?'bad':'pend'}">${x.pm||'—'}</span></td><td>${esc(x.note||'—')}${x.photo?`<br><img class="ph" src="${x.photo}">`:''}</td></tr>`).join('')}</tbody></table></div>`:''}).join('')}
+    <h4>Corrective actions</h4>${acts.length?acts.map(x=>`<p style="margin:4px 0">• ${esc(x.station)}: ${esc(x.issue)} — <b>${esc(x.status)}</b> · Owner: ${esc(x.owner||'—')} · Due: ${esc(x.due||'—')}</p>`).join(''):'<p>None recorded.</p>'}
+    <p class="mu" style="margin-top:20px;font-size:.78rem">Supervisor sign-off: ______________________ &nbsp; Date: ____________</p></div>`;
+  }
+  document.body.classList.add('rep');window.scrollTo(0,0)
+}
+
+/* ===================== DATA TOOLS ===================== */
+function exportData(){const b=new Blob([JSON.stringify(db)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='withstand-walkthrough-'+today()+'.json';a.click();URL.revokeObjectURL(u)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.audits))throw 0;if(!confirm('Merge this backup with local records?'))return;
+  ['audits','lines','actions','temps','hands'].forEach(k=>{if(!Array.isArray(x[k]))return;const ids=new Set(db[k].map(i=>i.id));db[k]=[...db[k],...x[k].filter(i=>!ids.has(i.id))]});persist();$('sMsg').textContent='Backup imported.'}catch(err){alert('Invalid backup file.')}};r.readAsText(f);e.target.value=''}
+function wipe(){if(!confirm('Delete ALL data? This cannot be undone.'))return;db={audits:[],lines:[],actions:[],temps:[],hands:[]};persist()}
+function rmDemo(){['audits','lines','actions','temps','hands'].forEach(k=>db[k]=db[k].filter(a=>!a.demo));persist()}
+function demo(){
+  const outs=['Doha – West Bay','Doha – Lusail','Al Wakrah'],base=[88,83,91],names=['Fatima','Rahul','Ahmed','Maria'];
+  for(let w=7;w>=0;w--)outs.forEach((o,oi)=>{
+    const d=new Date();d.setDate(d.getDate()-w*6-oi*2);const ds=ld(d),pp=Math.min(.99,base[oi]/100+(7-w)*.008+(Math.random()-.5)*.05);
+    const checks=[],stations=[];let P=0,F=0;
+    WALK.forEach((s,i)=>{let p=0,f=0;s.c.forEach((c,j)=>{const r=Math.random(),am=r<.04+pp?'Pass':'Fail',pm=r<.04+pp-0.03?'Pass':'Fail';if(am==='Pass')p++;else f++;if(pm==='Pass')p++;else f++;checks.push({s:i,j,std:c[0],am,pm,note:(am==='Fail'||pm==='Fail')?'Observed during walk-through':'',photo:''})});P+=p;F+=f;stations.push({n:s.n,p,f,na:0,pct:p+f?Math.round(p/(p+f)*100):null})});
+    const a={id:'D'+w+oi+Date.now(),demo:true,outlet:o,checker:names[(w+oi)%4],staff:'',date:ds,shift:'Mid shift',period:'Dinner',summary:'Sample data.',photo:'',extra:[],stations,checks,score:Math.round(P/(P+F)*100),pass:P,fail:F,na:0,start:'',end:''};
+    db.audits.push(a);
+    checks.filter(c=>c.am==='Fail'||c.pm==='Fail').slice(0,3).forEach((c,n)=>db.actions.push({id:'DC'+a.id+n,demo:true,aid:a.id,outlet:o,date:ds,station:WALK[c.s].n,issue:c.std,fix:'Retrained staff and re-checked',root:'',prev:'',owner:a.checker,due:ds,ver:'',status:w<4?'Verified':['Open','In progress','Resolved'][n%3]}));
+    for(let t=0;t<4;t++){const l=['Cold ≤5°C','Hot holding ≥60°C','Cooking / reheating ≥75°C'][t%3],v=l.startsWith('Cold')?2+Math.random()*4.5:l.startsWith('Hot')?58+Math.random()*10:73+Math.random()*10;db.temps.push({id:'DT'+a.id+t,demo:true,date:ds,time:'12:30',outlet:o,station:WALK[t%WALK.length].n,food:['Salmon','Broth','Chicken','Tempura oil'][t],val:Math.round(v*10)/10,lim:l,ok:tOK(v,l),act:'',by:a.checker})}
+  });
+  db.audits.sort((a,b)=>b.date.localeCompare(a.date));persist();dash()
+}
+
+/* ===================== RENDER ALL / INIT ===================== */
+function renderAll(){const n=db.audits.length+db.lines.length;$('wCnt').textContent=n+' record'+(n===1?'':'s');if(!$('p_dashboard').classList.contains('hide'))dash()}
+function init(){
+  const th=localStorage.wsTheme||'light';document.documentElement.dataset.theme=th;$('thI').className=th==='dark'?'bi bi-sun':'bi bi-moon-stars';
+  load();
+  if(localStorage.wsSide==='1'&&innerWidth>900)document.body.classList.add('sc');
+  document.querySelectorAll('#nav a').forEach(a=>a.title=a.textContent.trim());
+  const opts=WALK.map(s=>`<option>${s.n}</option>`).join('');$('tStation').innerHTML=opts;$('hStation').innerHTML=opts;
+  $('stdList').innerHTML=`<table>${STD.map(r=>`<tr><td style="width:170px"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`;
+  const h=new Date().getHours();$('greet').textContent=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  $('wDate').textContent=new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  ['fDate','tDate','hDate','lDate'].forEach(i=>$(i).value=today());
+  $('tTime').value=new Date().toTimeString().slice(0,5);
+  restoreDraft();restoreLine();renderStations();renderLine();renderAll();
+  $('p_walk').addEventListener('input',draftW);$('p_walk').addEventListener('change',draftW);
+  $('p_line').addEventListener('input',draftL);$('p_line').addEventListener('change',draftL);
+  if(Date.now()-(+localStorage.wsAuth||0)<432e5)enter();else setTimeout(()=>$('pw').focus(),100)
+}
+init();
+
+/* ===================== RESPONSIVE HELPERS ===================== */
+(function(){
+  function label(t){
+    const th=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());
+    if(!th.length)return;t.classList.add('rt');
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(th[i]&&c.dataset.l!==th[i])c.dataset.l=th[i]}));
+  }
+  function scan(root){(root||document).querySelectorAll('#tList table,#rList table,#outRank table,#report table').forEach(label)}
+  let busy=false;
+  const mo=new MutationObserver(()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{scan();busy=false})});
+  ['tList','rList','outRank','report'].forEach(id=>{const el=document.getElementById(id);if(el)mo.observe(el,{childList:true,subtree:true})});
+  scan();
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('so')});
+  let lw=innerWidth,rt;
+  addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth>900)document.body.classList.remove('so');if(Math.abs(innerWidth-lw)>40){lw=innerWidth;const d=document.getElementById('p_dashboard');if(d&&!d.classList.contains('hide')&&typeof dash==='function')dash()}},180)});
+  addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),250));
+  let sx=null;const sd=document.getElementById('side');
+  if(sd){sd.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+    sd.addEventListener('touchend',e=>{if(sx!==null&&sx-e.changedTouches[0].clientX>60)document.body.classList.remove('so');sx=null},{passive:true})}
+})();
+</script>
+</body>
+</html>
