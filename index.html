@@ -4,27 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <meta name="theme-color" content="#0a0f1e">
-  <title>Corporate Access • Secure Portal</title>
-  <!-- Bootstrap 5.3 (2026 ready) & icons -->
+  <title>Nexus Corp • Secure Portal</title>
+  <!-- Bootstrap 5.3 & icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #0a0f1e; /* deep dark corporate */
+      background: #0a0f1e;
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      color: #eef2f6;
+      background-image: radial-gradient(circle at 20% 30%, #1a2335 0%, #0a0f1e 90%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========== LOGIN VIEW ========== */
+    #loginView {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      color: #eef2f6;
-      background-image: radial-gradient(circle at 20% 30%, #1a2335 0%, #0a0f1e 90%);
     }
 
     .corporate-card {
@@ -156,9 +159,7 @@
       color: white;
     }
 
-    .btn-corporate:active {
-      transform: scale(0.99);
-    }
+    .btn-corporate:active { transform: scale(0.99); }
 
     .error-message {
       color: #ff6b6b;
@@ -171,13 +172,200 @@
       font-weight: 400;
     }
 
+    /* ========== LANDING VIEW ========== */
+    #landingView {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+
+    .corp-header {
+      background: rgba(12, 18, 30, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42, 127, 255, 0.15);
+      padding: 1rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-area i {
+      font-size: 2rem;
+      color: #2a7fff;
+      filter: drop-shadow(0 0 6px #0044ff66);
+    }
+
+    .brand-area span {
+      font-weight: 600;
+      letter-spacing: 2px;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #9bb9ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #101a2b;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid #1e3250;
+      color: #b7c8e0;
+      font-size: 0.85rem;
+    }
+
+    .user-badge i { color: #2a7fff; font-size: 1.1rem; }
+    .user-badge strong { color: #ffffff; font-weight: 600; }
+
+    .welcome-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .welcome-card {
+      background: rgba(18, 25, 40, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.10);
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8);
+      max-width: 780px;
+      width: 100%;
+      transition: box-shadow 0.2s;
+    }
+
+    .welcome-card:hover {
+      box-shadow: 0 30px 55px -10px #000000cc, 0 0 0 1px #1e90ff33 inset;
+    }
+
+    .greeting-tag {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #2a7fff;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .greeting-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .greeting-title span {
+      background: linear-gradient(135deg, #ffffff 0%, #9bb9ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .greeting-sub {
+      color: #8f9eb5;
+      font-size: 1rem;
+      border-left: 3px solid #2a7fff;
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .menu-item {
+      background: #101826;
+      border: 1px solid #253145;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-item:hover { border-color: #2a7fff; box-shadow: 0 0 0 3px rgba(42, 127, 255, 0.15); }
+    .menu-item.active { border-color: #2a7fff; box-shadow: 0 0 0 4px rgba(42, 127, 255, 0.2); }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.3rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .menu-header:hover { background: #141f33; }
+
+    .menu-header-left { display: flex; align-items: center; gap: 14px; }
+    .menu-header-left i { font-size: 1.4rem; color: #2a7fff; width: 1.8rem; text-align: center; }
+    .menu-header-left span { font-weight: 500; font-size: 1rem; color: #eef2f6; letter-spacing: 0.2px; }
+
+    .menu-chevron {
+      color: #5d7395;
+      font-size: 1.1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .menu-item.active .menu-chevron { transform: rotate(180deg); color: #2a7fff; }
+
+    .menu-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s ease;
+      padding: 0 1.3rem;
+      background: #0c1422;
+      border-top: 0px solid transparent;
+    }
+
+    .menu-item.active .menu-body {
+      max-height: 220px;
+      padding: 0.8rem 1.3rem 1.2rem 1.3rem;
+      border-top: 1px solid #1c2a44;
+    }
+
+    .menu-body p { margin: 0; font-size: 0.9rem; color: #9bb0cc; line-height: 1.5; }
+
+    .menu-body .sub-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.6rem;
+      color: #2a7fff;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .menu-body .sub-action:hover { color: #6a9eff; }
+
+    /* ========== SHARED FOOTER ========== */
     .corp-footer {
-      margin-top: 2rem;
       text-align: center;
       font-size: 0.75rem;
       color: #5b6f8c;
       border-top: 1px solid #1c2638;
-      padding-top: 1.5rem;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -185,10 +373,7 @@
       gap: 0.5rem;
     }
 
-    .corp-footer i {
-      color: #2a7fff;
-      font-size: 0.9rem;
-    }
+    .corp-footer i { color: #2a7fff; font-size: 0.9rem; }
 
     .pwa-badge {
       display: inline-flex;
@@ -202,21 +387,37 @@
       font-size: 0.7rem;
     }
 
-    /* responsive tweaks */
-    @media (max-width: 480px) {
-      .corporate-card {
-        padding: 2rem 1.5rem;
-        border-radius: 1.8rem;
-      }
-      .corp-logo span {
-        font-size: 1.2rem;
-      }
-      .login-title {
-        font-size: 1.5rem;
-      }
+    .install-hint {
+      font-size: 0.7rem;
+      color: #4e6a8f;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5rem;
     }
 
-    /* dark input autofill correction */
+    /* responsive */
+    @media (max-width: 600px) {
+      .corp-header { padding: 0.8rem 1.2rem; }
+      .brand-area span { font-size: 1.1rem; }
+      .brand-area i { font-size: 1.6rem; }
+      .welcome-card { padding: 1.8rem 1.3rem; border-radius: 1.5rem; }
+      .greeting-title { font-size: 1.6rem; }
+      .menu-header-left span { font-size: 0.92rem; }
+      .menu-header { padding: 0.8rem 1rem; }
+      .menu-header-left i { font-size: 1.2rem; width: 1.5rem; }
+      .user-badge { font-size: 0.75rem; padding: 0.3rem 0.8rem; }
+      .corporate-card { padding: 2rem 1.5rem; border-radius: 1.8rem; }
+      .corp-logo span { font-size: 1.2rem; }
+      .login-title { font-size: 1.5rem; }
+    }
+
+    @media (max-width: 400px) {
+      .welcome-card { padding: 1.5rem 1rem; }
+      .greeting-title { font-size: 1.4rem; }
+    }
+
     input:-webkit-autofill,
     input:-webkit-autofill:hover,
     input:-webkit-autofill:focus {
@@ -225,66 +426,140 @@
       transition: background-color 5000s ease-in-out 0s;
       font-size: 1rem;
     }
-
-    /* PWA splash hint (visual) */
-    .install-hint {
-      font-size: 0.7rem;
-      color: #4e6a8f;
-      display: flex;
-      gap: 4px;
-      align-items: center;
-    }
   </style>
 </head>
 <body>
 
-  <div class="corporate-card">
-    <!-- corporate identity -->
-    <div class="corp-logo">
-      <i class="bi bi-shield-lock-fill"></i>
-      <span>NEXUS CORP</span>
-    </div>
-
-    <h1 class="login-title">Secure Access</h1>
-    <div class="login-sub">Enter your access code to continue</div>
-
-    <!-- login form -->
-    <form id="loginForm" autocomplete="off">
-      <div class="mb-4">
-        <label for="accessCode" class="form-label">ACCESS CODE</label>
-        <div class="input-group-corporate d-flex align-items-center">
-          <i class="bi bi-key-fill"></i>
-          <input type="password" class="form-control-corporate" id="accessCode" 
-                 placeholder="········" inputmode="numeric" maxlength="6" 
-                 autocomplete="off" required>
-        </div>
-        <div id="errorMsg" class="error-message" style="display: none;">
-          <i class="bi bi-exclamation-triangle-fill"></i> <span>Invalid code. Try again.</span>
-        </div>
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="loginView">
+    <div class="corporate-card">
+      <div class="corp-logo">
+        <i class="bi bi-shield-lock-fill"></i>
+        <span>NEXUS CORP</span>
       </div>
 
-      <button type="submit" class="btn-corporate" id="loginBtn">
-        <i class="bi bi-box-arrow-in-right"></i> VERIFY & ENTER
-      </button>
-    </form>
+      <h1 class="login-title">Secure Access</h1>
+      <div class="login-sub">Enter your access code to continue</div>
 
-    <!-- corporate footer with PWA hint -->
-    <div class="corp-footer">
-      <span><i class="bi bi-globe2"></i> encrypted portal</span>
-      <span class="pwa-badge">
-        <i class="bi bi-download"></i> PWA ready
-      </span>
+      <form id="loginForm" autocomplete="off">
+        <div class="mb-4">
+          <label for="accessCode" class="form-label">ACCESS CODE</label>
+          <div class="input-group-corporate d-flex align-items-center">
+            <i class="bi bi-key-fill"></i>
+            <input type="password" class="form-control-corporate" id="accessCode"
+                   placeholder="········" inputmode="numeric" maxlength="6"
+                   autocomplete="off" required>
+          </div>
+          <div id="errorMsg" class="error-message" style="display: none;">
+            <i class="bi bi-exclamation-triangle-fill"></i> <span>Invalid code. Try again.</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-corporate" id="loginBtn">
+          <i class="bi bi-box-arrow-in-right"></i> VERIFY & ENTER
+        </button>
+      </form>
+
+      <div class="corp-footer" style="margin-top:2rem;">
+        <span><i class="bi bi-globe2"></i> encrypted portal</span>
+        <span class="pwa-badge"><i class="bi bi-download"></i> PWA ready</span>
+      </div>
+      <div class="install-hint">
+        <i class="bi bi-phone"></i> install as app • shortcut ready
+      </div>
     </div>
-    <div class="install-hint justify-content-center mt-2">
-      <i class="bi bi-phone"></i> install as app • shortcut ready
-    </div>
+  </div>
+
+  <!-- ==================== LANDING VIEW ==================== -->
+  <div id="landingView">
+    <header class="corp-header">
+      <div class="brand-area">
+        <i class="bi bi-shield-lock-fill"></i>
+        <span>NEXUS CORP</span>
+      </div>
+      <div class="user-badge">
+        <i class="bi bi-person-circle"></i>
+        <span>Welcome, <strong>Anthony</strong> • Brand Manager</span>
+      </div>
+    </header>
+
+    <main class="welcome-section">
+      <div class="welcome-card">
+        <div class="greeting-tag">Secure Portal • Verified</div>
+        <h1 class="greeting-title">Hello, <span>Anthony</span> 👋</h1>
+        <div class="greeting-sub">Brand Manager access — your corporate dashboard is ready.</div>
+
+        <ul class="menu-list" id="menuList">
+          <li class="menu-item" data-menu="audit">
+            <div class="menu-header">
+              <div class="menu-header-left">
+                <i class="bi bi-clipboard-data"></i>
+                <span>Audit Tool</span>
+              </div>
+              <i class="bi bi-chevron-down menu-chevron"></i>
+            </div>
+            <div class="menu-body">
+              <p>Comprehensive audit management: track compliance, generate reports, and review brand guidelines.</p>
+              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Open Audit Dashboard</span>
+            </div>
+          </li>
+
+          <li class="menu-item" data-menu="finance1">
+            <div class="menu-header">
+              <div class="menu-header-left">
+                <i class="bi bi-cash-coin"></i>
+                <span>Finance Audit 1</span>
+              </div>
+              <i class="bi bi-chevron-down menu-chevron"></i>
+            </div>
+            <div class="menu-body">
+              <p>Primary financial audit — revenue reconciliation, expense tracking, and budget variance analysis.</p>
+              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Launch Finance Audit 1</span>
+            </div>
+          </li>
+
+          <li class="menu-item" data-menu="finance2">
+            <div class="menu-header">
+              <div class="menu-header-left">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Finance Audit 2</span>
+              </div>
+              <i class="bi bi-chevron-down menu-chevron"></i>
+            </div>
+            <div class="menu-body">
+              <p>Secondary financial audit — forecasting models, capital expenditure review, and risk assessment.</p>
+              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Launch Finance Audit 2</span>
+            </div>
+          </li>
+
+          <li class="menu-item" data-menu="expiration">
+            <div class="menu-header">
+              <div class="menu-header-left">
+                <i class="bi bi-calendar-check"></i>
+                <span>Expiration Tracker</span>
+              </div>
+              <i class="bi bi-chevron-down menu-chevron"></i>
+            </div>
+            <div class="menu-body">
+              <p>Monitor contract, license, and certification expiration dates with automated alerts and renewal workflows.</p>
+              <span class="sub-action"><i class="bi bi-arrow-right-short"></i> Open Expiration Tracker</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="corp-footer">
+      <span><i class="bi bi-globe2"></i> encrypted portal • session active</span>
+      <span class="pwa-badge"><i class="bi bi-download"></i> PWA ready</span>
+    </footer>
   </div>
 
   <script>
     (function() {
       "use strict";
 
-      // ---------- PWA MANIFEST (embedded as data URI for zero extra files) ----------
+      // ---------- PWA MANIFEST (embedded) ----------
       const manifest = {
         "name": "Nexus Corporate Portal",
         "short_name": "NexusCorp",
@@ -310,38 +585,37 @@
         ]
       };
 
-      // Create and inject manifest link
       const manifestLink = document.createElement('link');
       manifestLink.rel = 'manifest';
       manifestLink.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
       document.head.appendChild(manifestLink);
 
-      // Add apple touch icon (for iOS PWA)
       const appleIcon = document.createElement('link');
       appleIcon.rel = 'apple-touch-icon';
       appleIcon.href = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f1e%22/%3E%3Cpath d=%22M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z%22 fill=%22%232a7fff%22 stroke=%22%232a7fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2212%22 fill=%22%230a0f1e%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22%232a7fff%22/%3E%3C/svg%3E';
       document.head.appendChild(appleIcon);
 
-      // Add favicon
       const favicon = document.createElement('link');
       favicon.rel = 'icon';
       favicon.type = 'image/svg+xml';
       favicon.href = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230a0f1e%22/%3E%3Cpath d=%22M50 22 L78 38 L78 62 L50 78 L22 62 L22 38 L50 22 Z%22 fill=%22%232a7fff%22 stroke=%22%232a7fff%22 stroke-width=%222%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2212%22 fill=%22%230a0f1e%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%228%22 fill=%22%232a7fff%22/%3E%3C/svg%3E';
       document.head.appendChild(favicon);
 
-      // ---------- LOGIN LOGIC (code = 123456) ----------
+      // ---------- VIEW SWITCHING ----------
+      const loginView = document.getElementById('loginView');
+      const landingView = document.getElementById('landingView');
+
+      // ---------- LOGIN LOGIC ----------
       const loginForm = document.getElementById('loginForm');
       const accessCodeInput = document.getElementById('accessCode');
       const errorMsgDiv = document.getElementById('errorMsg');
       const errorSpan = errorMsgDiv.querySelector('span');
       const loginBtn = document.getElementById('loginBtn');
 
-      const VALID_CODE = "123456"; // fixed password
+      const VALID_CODE = "123456";
 
-      // Hide error on input
       accessCodeInput.addEventListener('input', function() {
         errorMsgDiv.style.display = 'none';
-        // remove red border from parent
         const parentGroup = this.closest('.input-group-corporate');
         if (parentGroup) {
           parentGroup.style.borderColor = '#253145';
@@ -349,101 +623,91 @@
         }
       });
 
-      // Form submission
       loginForm.addEventListener('submit', function(event) {
         event.preventDefault();
-
         const enteredCode = accessCodeInput.value.trim();
-
-        // Clear previous error state
         errorMsgDiv.style.display = 'none';
         const parentGroup = accessCodeInput.closest('.input-group-corporate');
 
-        // Validation
         if (enteredCode === VALID_CODE) {
-          // success
           accessCodeInput.value = '';
-          
-          // visual feedback on button
           loginBtn.innerHTML = '<i class="bi bi-check-circle-fill"></i> ACCESS GRANTED';
           loginBtn.style.background = 'linear-gradient(145deg, #1e7e34, #0f5a24)';
-          
-          // reset border
           if (parentGroup) {
             parentGroup.style.borderColor = '#2a7fff';
             parentGroup.style.boxShadow = '0 0 0 4px rgba(42, 127, 255, 0.2)';
           }
 
-          // Simulate loading and reset (since no actual redirect)
+          // Switch to landing view after brief feedback
           setTimeout(() => {
-            loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> VERIFY & ENTER';
-            loginBtn.style.background = 'linear-gradient(145deg, #1a5eff, #0a3cb0)';
-            if (parentGroup) {
-              parentGroup.style.borderColor = '#253145';
-              parentGroup.style.boxShadow = 'none';
-            }
-          }, 1200);
+            loginView.style.display = 'none';
+            landingView.style.display = 'flex';
+            window.scrollTo(0, 0);
+          }, 700);
 
-          // You could redirect here, but we keep it as demo
-          // window.location.href = "/dashboard"; // for real use
         } else {
-          // error
           errorMsgDiv.style.display = 'flex';
           errorSpan.textContent = enteredCode.length === 0 ? 'Please enter access code.' : 'Invalid code. Try again.';
-          
-          // highlight input border
           if (parentGroup) {
             parentGroup.style.borderColor = '#dc3545';
             parentGroup.style.boxShadow = '0 0 0 4px rgba(220, 53, 69, 0.2)';
           }
-          
-          // clear field and focus
           accessCodeInput.value = '';
           accessCodeInput.focus();
         }
       });
 
-      // Extra: restrict input to numbers (optional but nice)
       accessCodeInput.addEventListener('keypress', function(e) {
         const char = String.fromCharCode(e.which);
-        if (!/[0-9]/.test(char)) {
-          e.preventDefault();
-        }
+        if (!/[0-9]/.test(char)) e.preventDefault();
       });
 
-      // ---------- PWA SERVICE WORKER (inline registration for offline-ready) ----------
-      // A minimal service worker that caches the current page for offline use
+      // ---------- EXPANDABLE MENU ----------
+      const menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(item => {
+        const header = item.querySelector('.menu-header');
+        header.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const currentlyActive = document.querySelector('.menu-item.active');
+          if (currentlyActive && currentlyActive !== item) {
+            currentlyActive.classList.remove('active');
+          }
+          item.classList.toggle('active');
+        });
+      });
+
+      document.querySelectorAll('.sub-action').forEach(action => {
+        action.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const menuName = this.closest('.menu-item').querySelector('.menu-header-left span').textContent;
+          alert(`🚀 Opening: ${menuName} (demo)`);
+        });
+      });
+
+      // ---------- PWA SERVICE WORKER ----------
       if ('serviceWorker' in navigator) {
-        // we create a minimal service worker as a blob to avoid extra files
         const swCode = `
           self.addEventListener('install', (event) => {
             event.waitUntil(
-              caches.open('corp-portal-v1').then((cache) => {
-                return cache.addAll(['./']);
-              })
+              caches.open('corp-portal-v1').then((cache) => cache.addAll(['./']))
             );
           });
           self.addEventListener('fetch', (event) => {
             event.respondWith(
-              caches.match(event.request).then((response) => {
-                return response || fetch(event.request);
-              })
+              caches.match(event.request).then((res) => res || fetch(event.request))
             );
           });
         `;
         const blob = new Blob([swCode], { type: 'application/javascript' });
         const swUrl = URL.createObjectURL(blob);
-        
         navigator.serviceWorker.register(swUrl, { scope: '/' })
-          .catch((err) => console.warn('SW registration failed (likely due to scope):', err));
+          .catch((err) => console.warn('SW registration failed (likely scope):', err));
       }
 
-      // Add a small hint for installation (optional, but shows PWA ready)
-      console.log('Corporate portal ready — PWA manifest & service worker active (offline support)');
+      console.log('Nexus Corp — combined login + landing (Anthony, Brand Manager)');
     })();
   </script>
 
-  <!-- fallback bootstrap bundle (optional) not needed for core interaction but kept for completeness -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
 </body>
 </html>
